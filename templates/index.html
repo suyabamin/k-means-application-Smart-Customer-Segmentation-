@@ -1,269 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Customer Segmentation System</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2e">
+  <meta name="description" content="Explore customer groups with a clear, data driven K-Means workflow.">
+  <title>Smart Segmentation | Customer Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Sidebar Navigation -->
-        <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <rect x="3" y="11" width="18" height="2" rx="2"/>
-                        <rect x="3" y="3" width="18" height="2" rx="2"/>
-                        <rect x="11" y="3" width="2" height="18" rx="2"/>
-                        <rect x="3" y="15" width="2" height="5" rx="2"/>
-                    </svg>
-                    <span>Smart Segmentation</span>
-                </div>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#" id="dashboard-link" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3v18h18V3H3zm2 7h6v6H5V10zm5-4h2v2H8V6zm5 12h-2v-2h2v2zm-6-8h2v2H5v-2zm0 4h2v2H5v-2zm-6-8h2v2H5v-2zm0 4h2v2H5v-2zm4-8v2h-6v-2h6zm0 4v2h-6v-2h6z"/></svg> Dashboard</a></li>
-                <li><a href="#" id="upload-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V9h2v4h6zM13 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5zM15 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5z"/></svg> Upload</a></li>
-                <li><a href="#" id="results-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v8H3v-2h4v4h5v-4h4v-2h-2v-8H3v2zm4-4h2v2h-2v-2zm4 4h2v2h-2v-2zm-6 12v-2h2v2h-2v-2zm0-4v-2h2v2h-2v-2zm6 12H9v-2h2v2H9v-2h-2zm0-4v-2h2v2h-2v2zm6-12H3v-2h2v2H3v-2h2v2zm6 12H3v-2h2v2H3v-2h2v2zm6-12H3v-2h2v2H3v-2h2v2z"/></svg> Results</a></li>
-            </ul>
-        </nav>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16m6-16v16"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10m4 0h2M4 12h2m4 0h10M4 18h8m4 0h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></symbol>
+    <symbol id="i-cluster" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="17" cy="5" r="2"/><circle cx="14" cy="17" r="2"/><circle cx="5" cy="17" r="2"/><path d="m8 7 7-1M7 9l-1 6m2 2 4 0m3-2 2-8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 12 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 4h8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Dashboard Overview -->
-            <section class="dashboard-overview" id="dashboard-section">
-                <div class="welcome-box">
-                    <h1>Smart Customer Segmentation</h1>
-                    <p>Upload a customer dataset to perform K-Means clustering analysis</p>
-                    <div class="welcome-features">
-                        <div class="feature-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-                            </svg>
-                            <span>Dataset Upload</span>
-                        </div>
-                        <div class="feature-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 16h6v-4H9zM9 6h4v4H9zM9 12h4v4H9zM9 20h4v4H9z"/>
-                            </svg>
-                            <span>K-Means Clustering</span>
-                        </div>
-                        <div class="feature-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M3 13h2v8H3v-2h4v4h5v-4h4v-2h-2v-8H3v2zm4-4h2v2h-2v-2zm4 4h2v2h-2v-2zm-6 12v-2h2v2h-2v-2zm0-4v-2h2v2h-2v-2zm6 12H9v-2h2v2H9v-2h-2zm0-4v-2h2v2h-2v2zm6-12H3v-2h2v2H3v-2h2v2zm6 12H3v-2h2v2H3v-2h2v2zm6-12H3v-2h2v2H3v-2h2v2z"/>
-                            </svg>
-                            <span>Elbow Method</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  <div class="app-shell">
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-page="dashboard" aria-label="Smart Segmentation home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-cluster"/></svg></span>
+        <span class="brand-copy"><strong>Smart</strong><small>SEGMENTATION</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#dashboard" class="nav-item active" data-page="dashboard" id="dashboard-link"><svg class="icon"><use href="#i-grid"/></svg><span>Overview</span></a>
+        <a href="#upload" class="nav-item" data-page="upload" id="upload-link"><svg class="icon"><use href="#i-upload"/></svg><span>Dataset upload</span><span class="nav-dot" id="upload-nav-dot"></span></a>
+        <a href="#preview" class="nav-item" data-page="preview" id="preview-link"><svg class="icon"><use href="#i-table"/></svg><span>Data preview</span></a>
+        <a href="#configure" class="nav-item" data-page="configure" id="config-link"><svg class="icon"><use href="#i-sliders"/></svg><span>K-Means setup</span></a>
+        <a href="#elbow" class="nav-item" data-page="elbow" id="elbow-link"><svg class="icon"><use href="#i-chart"/></svg><span>Elbow method</span></a>
+        <a href="#results" class="nav-item" data-page="results" id="results-link"><svg class="icon"><use href="#i-cluster"/></svg><span>Results</span><span class="nav-badge" id="results-nav-badge" hidden>Ready</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workflow-card"><span class="workflow-icon"><svg class="icon"><use href="#i-spark"/></svg></span><strong>From data to insight</strong><p>One clear workflow for understanding your customer groups.</p><button type="button" class="text-action" data-page="upload">Start an analysis <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div class="sidebar-foot"><span class="status-light"></span><span>Clustering workspace</span><span class="version-label">v1.0</span></div>
+      </div>
+    </aside>
 
-            <!-- Upload Section -->
-            <section class="upload-section" id="upload-section">
-                <div class="section-header">
-                    <h2>Dataset Upload</h2>
-                    <button class="btn btn-secondary" onclick="resetExperiment()">Reset</button>
-                </div>
-                <div class="upload-box">
-                    <input type="file" id="csv-upload" accept=".csv" class="file-input">
-                    <label for="csv-upload" class="upload-label">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 13h-6v6h-2v-6H5v-2h6V9h2v4h6zM13 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5zM15 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5z"/>
-                        </svg>
-                        <span>Select CSV File</span>
-                    </label>
-                    <div class="upload-hint">CSV only. Max 16MB. Mall_Customers.csv recommended.</div>
-                </div>
-                <div class="upload-status" id="upload-status"></div>
-            </section>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-leading">
+          <button type="button" class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="page-title">Overview</strong></div>
+        </div>
+        <div class="topbar-trailing">
+          <div class="experiment-pill"><span class="status-light" id="experiment-status-dot"></span><span id="experiment-status">No active dataset</span></div>
+          <button class="topbar-reset" id="reset-button" type="button" hidden>Reset</button>
+          <button class="topbar-avatar" type="button" aria-label="Analytics workspace">SA</button>
+        </div>
+      </header>
 
-            <!-- Dataset Preview Section -->
-            <section class="preview-section" id="preview-section">
-                <div class="section-header">
-                    <h2>Dataset Preview</h2>
-                    <button class="btn btn-secondary" onclick="resetExperiment()">Reset</button>
-                </div>
-                <div class="data-table">
-                    <div class="table-header">
-                        <span>Rows: <span id="row-count">0</span></span>
-                        <span>Columns: <span id="col-count">0</span></span>
-                    </div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>CustomerID</th>
-                                <th>Gender</th>
-                                <th>Age</th>
-                                <th>Annual Income (k$)</th>
-                                <th>Spending Score (1-100)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="data-preview-table"></tbody>
-                    </table>
-                </div>
-                <div class="column-info">
-                    <div class="column-group">
-                        <h3>Numerical Columns</h3>
-                        <div id="numerical-columns" class="chip-list">
-                            <!-- Will be populated by JS -->
-                        </div>
-                    </div>
-                    <div class="column-group">
-                        <h3>Categorical Columns</h3>
-                        <div id="categorical-columns" class="chip-list">
-                            <!-- Will be populated by JS -->
-                        </div>
-                    </div>
-                </div>
-                <div class="workflow-actions">
-                    <button class="btn btn-primary" id="run-elbow" type="button">Run Elbow Method</button>
-                    <button class="btn btn-primary" id="run-clustering" type="button">Train K-Means</button>
-                    <span id="training-status" role="status" aria-live="polite"></span>
-                </div>
-            </section>
+      <div class="page-wrap">
+        <section class="page active" id="dashboard-section" data-view="dashboard">
+          <div class="welcome-row animate-in">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER INTELLIGENCE</div><h1>See your customers<br><span>in a new light.</span></h1><p class="page-lead">Turn customer data into meaningful segments with a transparent, guided K-Means workflow.</p><div class="welcome-actions"><button class="button button-primary" type="button" data-page="upload">Start with a dataset <svg class="icon"><use href="#i-arrow"/></svg></button><button class="button button-quiet" type="button" data-page="configure">Configure clustering</button></div></div>
+            <div class="hero-visual" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-axis axis-x"></div><div class="hero-axis axis-y"></div><span class="hero-point point-a"></span><span class="hero-point point-b"></span><span class="hero-point point-c"></span><span class="hero-point point-d"></span><span class="hero-point point-e"></span><span class="hero-center"></span><span class="hero-label label-a">INSIGHT</span><span class="hero-label label-b">SEGMENT</span></div>
+          </div>
+          <div class="section-heading"><div><h2>Analysis snapshot</h2><p>Live status for the current workspace.</p></div><span class="live-tag"><span class="status-light"></span> LIVE WORKSPACE</span></div>
+          <div class="overview-grid">
+            <article class="overview-card animate-in"><div class="overview-card-top"><span>Dataset status</span><span class="overview-icon blue-icon"><svg class="icon"><use href="#i-file"/></svg></span></div><strong class="overview-value" id="overview-dataset">Not uploaded</strong><small id="overview-filename">Upload a CSV to begin</small></article>
+            <article class="overview-card animate-in"><div class="overview-card-top"><span>Customers</span><span class="overview-icon cyan-icon"><svg class="icon"><use href="#i-grid"/></svg></span></div><strong class="overview-value" id="overview-rows">—</strong><small>Rows in the active dataset</small></article>
+            <article class="overview-card animate-in"><div class="overview-card-top"><span>Features selected</span><span class="overview-icon violet-icon"><svg class="icon"><use href="#i-sliders"/></svg></span></div><strong class="overview-value" id="overview-features">—</strong><small id="overview-feature-label">Numerical input columns</small></article>
+            <article class="overview-card animate-in"><div class="overview-card-top"><span>Clusters</span><span class="overview-icon green-icon"><svg class="icon"><use href="#i-cluster"/></svg></span></div><strong class="overview-value" id="overview-clusters">—</strong><small id="overview-model-status">Model not trained</small></article>
+          </div>
+          <div class="dashboard-lower-grid">
+            <article class="surface-card process-card"><div class="card-heading"><div><h3>Analysis workflow</h3><p>Move through each stage at your own pace.</p></div><span class="step-counter" id="workflow-step-counter">STEP 01 / 05</span></div><div class="workflow-steps"><button class="workflow-step is-current" data-page="upload"><span class="step-number">01</span><span><strong>Upload your data</strong><small>Bring in a customer CSV</small></span><svg class="icon"><use href="#i-arrow"/></svg></button><button class="workflow-step" data-page="preview"><span class="step-number">02</span><span><strong>Review and select</strong><small>Choose numerical features</small></span><svg class="icon"><use href="#i-arrow"/></svg></button><button class="workflow-step" data-page="elbow"><span class="step-number">03</span><span><strong>Explore the elbow</strong><small>Compare inertia across K</small></span><svg class="icon"><use href="#i-arrow"/></svg></button><button class="workflow-step" data-page="configure"><span class="step-number">04</span><span><strong>Train K-Means</strong><small>Fit and evaluate clusters</small></span><svg class="icon"><use href="#i-arrow"/></svg></button><button class="workflow-step" data-page="results"><span class="step-number">05</span><span><strong>Explore your results</strong><small>Understand each segment</small></span><svg class="icon"><use href="#i-arrow"/></svg></button></div></article>
+            <article class="surface-card model-card"><div class="card-heading"><div><h3>Model configuration</h3><p>Current K-Means parameters.</p></div><span class="model-chip">K-MEANS</span></div><div class="config-readout"><div><span>Algorithm</span><strong>K-Means</strong></div><div><span>Scaling</span><strong>StandardScaler</strong></div><div><span>Initialization</span><strong id="overview-init">k-means++</strong></div><div><span>Random state</span><strong id="overview-random">42</strong></div></div><button type="button" class="button button-outline button-full" data-page="configure">Review configuration <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+          </div>
+        </section>
 
-            <!-- Clustering Configuration Section -->
-            <section class="config-section" id="config-section">
-                <div class="section-header">
-                    <h2>Clustering Configuration</h2>
-                </div>
-                <div class="config-controls">
-                    <div class="control-group">
-                        <label for="n-clusters">Number of Clusters (K)</label>
-                        <input type="number" id="n-clusters" min="2" max="20" value="5" class="control-input">
-                    </div>
-                    <div class="control-group">
-                        <label for="random-state">Random State</label>
-                        <input type="number" id="random-state" value="42" class="control-input">
-                    </div>
-                    <div class="control-group">
-                        <label for="n-init">Initializations (n_init)</label>
-                        <input type="number" id="n-init" value="10" min="1" class="control-input">
-                    </div>
-                    <div class="control-group">
-                        <label for="init-method">Initialization</label>
-                        <select id="init-method" class="control-select">
-                            <option value="k-means++">k-means++</option>
-                            <option value="random">random</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
+        <section class="page" id="upload-section" data-view="upload" hidden>
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> STEP 01 · DATA INPUT</div><h1>Bring your customer data.</h1><p>Upload a clean CSV file to start exploring your customer segments.</p></div>
+          <div class="surface-card upload-card"><input type="file" id="csv-upload" accept=".csv,text/csv" class="file-input" aria-label="Choose a CSV file"><div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose or drop a CSV file"><span class="drop-icon"><svg class="icon"><use href="#i-upload"/></svg></span><h2>Drop your CSV here</h2><p>or <label for="csv-upload" class="inline-link">browse files</label> on your device</p><button class="button button-outline browse-button" type="button" id="browse-button">Browse files</button><div class="upload-file-note"><span>.CSV FILE</span><i></i><span>UP TO 16 MB</span></div></div><div class="upload-progress" id="upload-progress" hidden><span class="spinner"></span><span id="upload-progress-text">Uploading and validating file…</span></div><div class="upload-complete" id="upload-complete" hidden><span class="success-mark"><svg class="icon"><use href="#i-check"/></svg></span><div><strong id="uploaded-file-name">Dataset ready</strong><small id="uploaded-file-summary"></small></div><button type="button" class="button button-quiet" data-page="preview">Review data <svg class="icon"><use href="#i-arrow"/></svg></button></div></div>
+          <div class="upload-guidance-grid"><article class="guidance-item"><span>01</span><div><strong>Use a header row</strong><p>Column names help identify numerical features.</p></div></article><article class="guidance-item"><span>02</span><div><strong>Keep one customer per row</strong><p>Each row becomes one observation in the model.</p></div></article><article class="guidance-item"><span>03</span><div><strong>Choose numeric features</strong><p>K-Means compares numeric values after scaling.</p></div></article></div>
+        </section>
 
-            <!-- Elbow Method Section -->
-            <section class="elbow-section" id="elbow-section">
-                <div class="section-header">
-                    <h2>Elbow Method Analysis</h2>
-                </div>
-                <div class="elbow-chart-container">
-                    <canvas id="elbow-chart"></canvas>
-                    <div class="elbow-info">
-                        <p>How to interpret: Look for the "elbow" point where inertia starts diminishing at a slower rate. This is a decision-support technique - the application doesn't automatically identify the mathematically perfect K.</p>
-                        <p id="elbow-interpretation"></p>
-                        <p><strong>Suggested K:</strong> <span id="suggested-k">5</span></p>
-                    </div>
-                </div>
-            </section>
+        <section class="page" id="preview-section" data-view="preview" hidden>
+          <div class="page-intro page-intro-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> STEP 02 · DATA REVIEW</div><h1>Know what goes in.</h1><p>Review the dataset and choose the numeric features for clustering.</p></div><span class="dataset-chip" id="preview-file-chip"><svg class="icon"><use href="#i-file"/></svg><span id="preview-filename">No dataset loaded</span></span></div>
+          <div class="summary-strip"><div><small>ROWS</small><strong id="row-count">—</strong></div><div><small>COLUMNS</small><strong id="col-count">—</strong></div><div><small>NUMERIC FEATURES</small><strong id="preview-numeric-count">—</strong></div><div><small>MISSING VALUES</small><strong id="preview-missing-count">—</strong></div></div>
+          <article class="surface-card table-card"><div class="card-heading"><div><h3>Dataset preview</h3><p>First 10 rows from your uploaded file.</p></div><span class="table-caption" id="preview-row-caption">10-row sample</span></div><div class="table-scroll"><table class="data-table"><thead id="preview-table-head"></thead><tbody id="data-preview-table"></tbody></table></div></article>
+          <div class="feature-selection-grid"><article class="surface-card feature-card"><div class="card-heading"><div><h3>Select clustering features</h3><p>Choose at least two numerical columns.</p></div><span class="selected-counter" id="selected-feature-count">0 selected</span></div><div class="feature-list" id="numerical-columns"></div><p class="helper-note"><svg class="icon"><use href="#i-spark"/></svg> Identifier fields like CustomerID are excluded automatically.</p></article><article class="surface-card feature-card"><div class="card-heading"><div><h3>Other columns</h3><p>Available information not used for clustering.</p></div></div><div class="feature-list read-only-features" id="categorical-columns"></div></article></div>
+          <div class="page-actions"><button type="button" class="button button-primary" data-page="configure">Continue to K-Means setup <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </section>
 
-            <!-- Clustering Results Section -->
-            <section class="results-section" id="results-section">
-                <div class="section-header">
-                    <h2>Clustering Results</h2>
-                </div>
-                <div class="metrics-display">
-                    <div class="metric-card">
-                        <h3>Number of Clusters</h3>
-                        <div class="metric-value" id="metric-k"></div>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Silhouette Score</h3>
-                        <div class="metric-value" id="metric-silhouette"></div>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Inertia</h3>
-                        <div class="metric-value" id="metric-inertia"></div>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Iterations</h3>
-                        <div class="metric-value" id="metric-iterations"></div>
-                    </div>
-                </div>
-                <p id="results-overview"></p>
-                <div class="elbow-chart-container"><canvas id="cluster-chart"></canvas></div>
-                <details class="assignments-panel">
-                    <summary id="assignments-summary">Customer cluster assignments</summary>
-                    <div class="data-table assignments-table"><table><thead id="assignments-head"></thead><tbody id="assignments-body"></tbody></table></div>
-                </details>
-            </section>
+        <section class="page" id="config-section" data-view="configure" hidden>
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> STEP 03 · MODEL SETUP</div><h1>Set up your clustering.</h1><p>Choose model parameters. The original K-Means workflow uses standardized feature values.</p></div>
+          <div class="configuration-layout"><article class="surface-card config-form-card"><div class="card-heading"><div><h3>K-Means parameters</h3><p>Adjust the model inputs before training.</p></div><span class="model-chip">SCIKIT-LEARN</span></div><div class="form-grid"><div class="form-field"><label for="n-clusters">Number of clusters <span>K</span></label><input type="number" id="n-clusters" min="2" max="200" value="5"><small>Choose at least 2 clusters and no more than the number of customers.</small></div><div class="form-field"><label for="random-state">Random state</label><input type="number" id="random-state" value="42"><small>Keeps model initialization reproducible.</small></div><div class="form-field"><label for="n-init">Initializations <span>n_init</span></label><input type="number" id="n-init" value="10" min="1" max="100"><small>Number of centroid initializations.</small></div><div class="form-field"><label for="init-method">Initialization method</label><select id="init-method"><option value="k-means++">k-means++</option><option value="random">Random</option></select><small>k-means++ is the reference default.</small></div></div><div class="selected-features-panel"><div><strong>Selected features</strong><small id="config-feature-label">Upload a dataset and choose numeric features first.</small></div><div class="selected-feature-tags" id="config-feature-tags"></div><button type="button" class="button button-quiet" data-page="preview">Edit features</button></div><div class="training-progress" id="training-progress" hidden><span class="spinner"></span><span id="training-progress-text">Scaling features and fitting K-Means…</span></div><div class="page-actions config-actions"><button type="button" class="button button-outline" data-page="elbow">Explore elbow method</button><button type="button" class="button button-primary" id="run-clustering">Train K-Means <svg class="icon"><use href="#i-arrow"/></svg></button></div></article><aside class="surface-card method-card"><span class="method-icon"><svg class="icon"><use href="#i-spark"/></svg></span><h3>What happens next?</h3><p>Your selected features are standardized, then K-Means finds groups by minimizing within-cluster inertia.</p><div class="method-steps"><div><span>1</span><p><strong>Scale</strong><small>StandardScaler</small></p></div><div><span>2</span><p><strong>Cluster</strong><small>K-Means++</small></p></div><div><span>3</span><p><strong>Evaluate</strong><small>Silhouette &amp; inertia</small></p></div></div></aside></div>
+        </section>
 
-            <!-- Customer Segments Section -->
-            <section class="segments-section" id="segments-section">
-                <div class="section-header">
-                    <h2>Customer Segments</h2>
-                </div>
-                <div class="segments-grid" id="segments-grid">
-                    <!-- Will be populated by JS -->
-                </div>
-            </section>
+        <section class="page" id="elbow-section" data-view="elbow" hidden>
+          <div class="page-intro page-intro-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> STEP 04 · MODEL SELECTION</div><h1>Find a useful K.</h1><p>Compare within-cluster inertia across K values to inform your choice.</p></div><button class="button button-outline" id="run-elbow" type="button">Run elbow analysis <svg class="icon"><use href="#i-chart"/></svg></button></div>
+          <div class="elbow-layout"><article class="surface-card chart-card"><div class="card-heading"><div><h3>Inertia by cluster count</h3><p>Lower inertia means points sit closer to their assigned centroids.</p></div><span class="chart-key"><i></i> Inertia</span></div><div class="chart-frame"><canvas id="elbow-chart" aria-label="Elbow method inertia chart"></canvas><div class="chart-empty" id="elbow-empty"><span class="chart-empty-icon"><svg class="icon"><use href="#i-chart"/></svg></span><strong>Elbow analysis is ready when you are</strong><small>Run the analysis to compare actual inertia values.</small></div></div><div class="chart-footnote">Use the bend in the curve as decision support. The suggested K is a heuristic, not a guaranteed optimum.</div></article><aside class="surface-card elbow-insight"><span class="insight-eyebrow">ANALYSIS GUIDE</span><h3 id="elbow-interpretation">Look for where the curve begins to flatten.</h3><div class="suggested-k-card"><small>SUGGESTED K</small><strong id="suggested-k">—</strong><span>Calculated from the returned inertia values</span></div><div class="selected-feature-mini"><small>FEATURES IN THIS ANALYSIS</small><div id="elbow-feature-tags"></div></div><button type="button" class="button button-primary button-full" data-page="configure">Continue to training <svg class="icon"><use href="#i-arrow"/></svg></button></aside></div>
+        </section>
 
-            <!-- Model Evaluation Section -->
-            <section class="evaluation-section" id="evaluation-section">
-                <div class="section-header">
-                    <h2>Model Evaluation</h2>
-                </div>
-                <div class="evaluation-metrics" id="evaluation-metrics">
-                    <!-- Will be populated by JS -->
-                </div>
-            </section>
+        <section class="page" id="results-section" data-view="results" hidden>
+          <div class="page-intro page-intro-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> STEP 05 · CUSTOMER INSIGHTS</div><h1>Your customer segments.</h1><p id="results-overview">Train the model to see customer groups and evaluation metrics.</p></div><div class="result-actions"><span class="results-ready" id="results-ready" hidden><span class="status-light"></span> MODEL COMPLETE</span><button class="button button-outline" data-page="configure">Adjust model</button></div></div>
+          <div class="results-metric-grid"><article class="metric-tile"><span>Total customers</span><strong id="metric-customers">—</strong><small>observations included</small></article><article class="metric-tile"><span>Clusters</span><strong id="metric-k">—</strong><small>groups identified</small></article><article class="metric-tile"><span>Silhouette score</span><strong id="metric-silhouette">—</strong><small>separation quality · higher is better</small></article><article class="metric-tile"><span>Inertia</span><strong id="metric-inertia">—</strong><small>within-cluster sum of squares</small></article></div>
+          <div class="results-chart-grid"><article class="surface-card chart-card"><div class="card-heading"><div><h3>Customer map</h3><p id="scatter-subtitle">Actual customer assignments with centroid markers.</p></div><span class="chart-key"><i class="scatter-key"></i> Customers</span></div><div class="chart-frame scatter-frame"><canvas id="cluster-chart" aria-label="Customer clusters and centroid markers"></canvas><div class="chart-empty" id="scatter-empty"><span class="chart-empty-icon"><svg class="icon"><use href="#i-cluster"/></svg></span><strong>Customer clusters will appear here</strong><small>Train K-Means to map customers in the selected features.</small></div></div></article><article class="surface-card chart-card distribution-card"><div class="card-heading"><div><h3>Cluster distribution</h3><p>Customer count in each group.</p></div></div><div class="chart-frame doughnut-frame"><canvas id="distribution-chart" aria-label="Customer count by cluster"></canvas><div class="chart-empty compact-empty" id="distribution-empty"><small>Train K-Means to view cluster sizes.</small></div></div><div class="distribution-legend" id="distribution-legend"></div></article></div>
+          <div class="results-chart-grid comparison-grid"><article class="surface-card chart-card comparison-card"><div class="card-heading"><div><h3>Cluster feature averages</h3><p>Compare group centers using actual feature means.</p></div></div><div class="chart-frame compare-frame"><canvas id="comparison-chart" aria-label="Average selected feature values by cluster"></canvas><div class="chart-empty compact-empty" id="comparison-empty"><small>Feature averages appear after training.</small></div></div></article><article class="surface-card evaluation-card"><div class="card-heading"><div><h3>Model evaluation</h3><p>Values reported by the trained model.</p></div><span class="model-chip">REAL OUTPUT</span></div><div class="evaluation-list" id="evaluation-metrics"></div><div class="selected-features-result"><small>FEATURES USED</small><div id="result-feature-tags"></div></div></article></div>
+          <article class="surface-card segments-card"><div class="card-heading"><div><h3>Segment profile</h3><p>Customer counts and feature averages for every cluster.</p></div><span class="table-caption" id="segment-count-caption">— clusters</span></div><div class="segments-grid" id="segments-grid"></div></article>
+          <details class="surface-card assignments-panel"><summary><span><strong>Customer assignments</strong><small>Actual cluster label for each row in the dataset.</small></span><span class="assignment-count" id="assignments-summary">— customers</span></summary><div class="table-scroll assignments-table"><table class="data-table"><thead id="assignments-head"></thead><tbody id="assignments-body"></tbody></table></div></details>
+          <article class="surface-card downloads-card"><div><span class="download-symbol"><svg class="icon"><use href="#i-download"/></svg></span><span><strong>Take your results with you</strong><small>Download the actual customer labels or the full result report.</small></span></div><div class="download-buttons"><button class="button button-outline" type="button" data-download="clustered"><svg class="icon"><use href="#i-download"/></svg> Customers CSV</button><button class="button button-outline" type="button" data-download="analysis"><svg class="icon"><use href="#i-download"/></svg> Summary CSV</button><button class="button button-outline" type="button" data-download="metrics"><svg class="icon"><use href="#i-download"/></svg> Metrics JSON</button><button class="button button-primary" type="button" data-download="results"><svg class="icon"><use href="#i-download"/></svg> Results JSON</button></div></article>
+        </section>
 
-            <!-- Download Reports Section -->
-            <section class="download-section" id="download-section">
-                <div class="section-header">
-                    <h2>Download Reports</h2>
-                </div>
-                <div class="download-options">
-                    <div class="download-option">
-                        <button class="btn btn-download" onclick="downloadFile('clustered')">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 14l-8 8v-3H9v3l-8-8q-.5-.3-1-.3t-1-.2h-4c-.6 0-1 .2-1 .3v23c0 .5.2 1 .5.8l12 6c.3.1.5-.1.5-.4v-23q0-.3-.2-.5l-1-1q-.4-1.5-1.2-2.7t-1.7-1.2h-5l-5 2.5v-15.5L9 18v2h5l5-4.5 5 4.5v2.5l7 2.5c.3.1.5-.2.5-.5v-23q0-.7-.5-1.2z"/>
-                            </svg>
-                            Clustered Customer CSV
-                        </button>
-                    </div>
-                    <div class="download-option">
-                        <button class="btn btn-download" onclick="downloadFile('analysis')">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 14l-8 8v-3H9v3l-8-8q-.5-.3-1-.3t-1-.2h-4c-.6 0-1 .2-1 .3v23c0 .5.2 1 .5.8l12 6c.3.1.5-.1.5-.4v-23q0-.3-.2-.5l-1-1q-.4-1.5-1.2-2.7t-1.7-1.2h-5l-5 2.5v-15.5L9 18v2h5l5-4.5 5 4.5v2.5l7 2.5c.3.1.5-.2.5-.5v-23q0-.7-.5-1.2z"/>
-                            </svg>
-                            Cluster Summary CSV
-                        </button>
-                    </div>
-                    <div class="download-option">
-                        <button class="btn btn-download" onclick="downloadFile('metrics')">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 13l-1-1.5-1.9-1H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h4l2 3h12l2-3h4c1.1 0 2-.9 2-2v-5l-3-1.5-1.9 1H17c-1.1 0-2-.9-2-2V6c0-1.1-.9-2-2-2h-5c-.6 0-1-.2-1-.5l-1-1q-.4-1.5-1.2-2.7t-1.7-1.2h-4l-1.9 1H5c-.6 0-1 .2-1 .5l1 1q.4 1.5 1.2 2.7t1.7 1.2h4l1.9-1zM7.5 15l-1.5-1V5h1.5v6l1.5 1h-6zM7.5 9l-1.5-1V3h1.5v4l1.5 1h-6z"/>
-                            </svg>
-                            Model Metrics JSON
-                        </button>
-                    </div>
-                    <div class="download-option">
-                        <button class="btn btn-download" onclick="downloadFile('results')">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M3 13h2v8H3v-2h4v4h5v-4h4v-2h-2v-8H3v2zm4-4h2v2h-2v-2zm4 4h2v2h-2v-2zm-6 12v-2h2v2h-2v-2zm0-4v-2h2v2h-2v-2zm6 12H9v-2h2v2H9v-2h-2zm0-4v-2h2v2h-2v2zm6-12H3v-2h2v2H3v-2h2v2zm6 12H3v-2h2v2H3v-2h2v2zm6-12H3v-2h2v2H3v-2h2v2z"/>
-                            </svg>
-                            Complete Clustering Results JSON
-                        </button>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Main JS -->
-    <script src="/static/js/main.js"></script>
+        <footer class="page-footer"><span>Smart Segmentation</span><span>K-Means · StandardScaler · Actual dataset results</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/static/js/main.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,13 @@
 Configuration module for Smart Customer Segmentation System.
 """
 
+import os
+import tempfile
+
+_VERCEL_DATA_DIR = os.path.join(tempfile.gettempdir(), 'smart-customer-segmentation')
+_UPLOAD_FOLDER = os.path.join(_VERCEL_DATA_DIR, 'uploads') if os.getenv('VERCEL') else 'uploads'
+_OUTPUT_FOLDER = os.path.join(_VERCEL_DATA_DIR, 'outputs') if os.getenv('VERCEL') else 'outputs'
+
 # Flask configuration
 class Config:
     SECRET_KEY = 'smart_customer_segmentation_secret'
@@ -15,8 +22,9 @@ class Config:
     
     # Upload configuration
     ALLOWED_EXTENSIONS = {'csv'}
-    UPLOAD_FOLDER = 'uploads'
-    OUTPUT_FOLDER = 'outputs'
+    # Vercel's deployment filesystem is read-only; runtime files belong in /tmp.
+    UPLOAD_FOLDER = _UPLOAD_FOLDER
+    OUTPUT_FOLDER = _OUTPUT_FOLDER
     
     # Session configuration
     SESSION_TIMEOUT = 3600  # 1 hour

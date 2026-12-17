@@ -76,6 +76,17 @@ def test_results_view_has_render_targets_for_metrics_chart_and_assignments(clien
     for target in ('run-elbow', 'run-clustering', 'results-section', 'metric-silhouette',
                    'cluster-chart', 'assignments-head', 'assignments-body', 'results-overview'):
         assert f'id="{target}"' in html
-    script = (Path(__file__).resolve().parents[1] / 'static' / 'js' / 'main.js').read_text()
+    script = (Path(__file__).resolve().parents[1] / 'public' / 'static' / 'js' / 'main.js').read_text()
     assert 'function renderResults(results)' in script
     assert 'function renderAssignments(rows)' in script
+
+
+def test_local_static_assets_are_served_with_real_content(client):
+    css = client.get('/static/css/style.css')
+    javascript = client.get('/static/js/main.js')
+    assert css.status_code == 200
+    assert css.mimetype == 'text/css'
+    assert b':root' in css.data and b'--navy-950' in css.data
+    assert javascript.status_code == 200
+    assert javascript.mimetype in {'text/javascript', 'application/javascript'}
+    assert b'function renderResults(results)' in javascript.data

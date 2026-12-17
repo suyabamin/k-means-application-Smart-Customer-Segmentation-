@@ -27,7 +27,13 @@ from ml.clustering_analysis import get_cluster_analysis, create_cluster_summary_
 
 from config import Config
 
-app = Flask(__name__)
+# In production Vercel serves public/ assets from its CDN before invoking the
+# Flask function. Keep Flask's static route for local `python app.py` runs only.
+app = Flask(
+    __name__,
+    static_folder=None if os.getenv('VERCEL') else 'public/static',
+    static_url_path='/static'
+)
 app.config.from_object(Config)
 
 # In-memory storage for experiment data (per session)
@@ -563,8 +569,7 @@ if __name__ == '__main__':
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     os.makedirs(app.config['OUTPUT_FOLDER'], exist_ok=True)
     os.makedirs('templates', exist_ok=True)
-    os.makedirs('static/css', exist_ok=True)
-    os.makedirs('static/js', exist_ok=True)
-    os.makedirs('static/images', exist_ok=True)
+    os.makedirs('public/static/css', exist_ok=True)
+    os.makedirs('public/static/js', exist_ok=True)
     
     app.run(debug=True, host='0.0.0.0', port=5000)

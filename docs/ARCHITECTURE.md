@@ -21,7 +21,7 @@ Smart-Customer-Segmentation/
 │   └── clustering_analysis.py # Segment summary & descriptions
 │
 ├── templates/             # HTML templates (Bootstrap + custom CSS)
-├── static/                # CSS, JS, and images
+├── public/static/         # CSS and JavaScript served by Vercel's CDN
 └── tests/                 # Automated test suite
 ```
 
@@ -35,7 +35,7 @@ Smart-Customer-Segmentation/
 
 ## 3. Serverless Storage Strategy
 
-On Vercel (serverless environment), the local filesystem is ephemeral. File uploads and outputs utilize temporary directories (`/tmp`) during request execution to ensure stateless operation across separate function invocations.
+On Vercel, public assets are served directly from `public/`; the Flask function does not handle those asset requests. Runtime uploads and outputs use `/tmp`, which is ephemeral. Experiment metadata remains in process memory, so experiments are not durable across cold starts or separate function instances.
 
 ## 4. Security Considerations
 
