@@ -1,0 +1,1402 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- D:\ml project application\K-means application\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ml project application\K-means application
+collecting ... collected 46 items
+
+tests/test_clustering.py::TestTrainKMeans::test_train_kmeans_basic PASSED [  2%]
+tests/test_clustering.py::TestTrainKMeans::test_train_kmeans_preserves_config PASSED [  4%]
+tests/test_clustering.py::TestTrainKMeans::test_train_kmeans_different_k PASSED [  6%]
+tests/test_clustering.py::TestCalculateMetrics::test_calculate_metrics_basic PASSED [  8%]
+tests/test_clustering.py::TestCalculateMetrics::test_silhouette_valid PASSED [ 10%]
+tests/test_clustering.py::TestCalculateMetrics::test_silhouette_invalid_too_few_clusters PASSED [ 13%]
+tests/test_clustering.py::TestCalculateMetrics::test_silhouette_invalid_too_many_clusters FAILED [ 15%]
+tests/test_clustering.py::TestSilhouetteValidation::test_validate_silhouette_enough_clusters PASSED [ 17%]
+tests/test_clustering.py::TestSilhouetteValidation::test_validate_silhouette_too_few_clusters PASSED [ 19%]
+tests/test_clustering.py::TestSilhouetteValidation::test_validate_silhouette_too_many_clusters PASSED [ 21%]
+tests/test_clustering.py::TestFormatMetrics::test_format_metrics_basic PASSED [ 23%]
+tests/test_clustering.py::TestClusterAnalysis::test_get_cluster_analysis_basic FAILED [ 26%]
+tests/test_clustering.py::TestClusterAnalysis::test_generate_segment_descriptions FAILED [ 28%]
+tests/test_clustering.py::TestCreateClusterSummary::test_create_cluster_summary_csv FAILED [ 30%]
+tests/test_preprocessing.py::TestLoadDataset::test_load_mall_customers PASSED [ 32%]
+tests/test_preprocessing.py::TestLoadDataset::test_load_custom_sample FAILED [ 34%]
+tests/test_preprocessing.py::TestFeatureColumns::test_get_numerical_columns FAILED [ 36%]
+tests/test_preprocessing.py::TestFeatureColumns::test_get_categorical_columns FAILED [ 39%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_valid_features PASSED [ 41%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_excludes_customer_id PASSED [ 43%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_excludes_gender PASSED [ 45%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_nonexistent_column PASSED [ 47%]
+tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_fit PASSED [ 50%]
+tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_transform FAILED [ 52%]
+tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_missing_values PASSED [ 54%]
+tests/test_preprocessing.py::TestFeatureMatrix::test_create_feature_matrix PASSED [ 56%]
+tests/test_preprocessing.py::TestIntegrationWithMallData::test_load_and_validate_mall PASSED [ 58%]
+tests/test_preprocessing.py::TestIntegrationWithMallData::test_validate_mall_features PASSED [ 60%]
+tests/test_routes.py::TestHealthEndpoint::test_health_endpoint PASSED    [ 63%]
+tests/test_routes.py::TestApplicationStartup::test_app_imports_successfully PASSED [ 65%]
+tests/test_routes.py::TestApplicationStartup::test_app_route_exists PASSED [ 67%]
+tests/test_routes.py::TestCSVUpload::test_upload_valid_csv FAILED        [ 69%]
+tests/test_routes.py::TestCSVUpload::test_upload_invalid_extension FAILED [ 71%]
+tests/test_routes.py::TestCSVUpload::test_upload_no_file PASSED          [ 73%]
+tests/test_routes.py::TestCSVUpload::test_upload_empty_filename PASSED   [ 76%]
+tests/test_routes.py::TestDatasetPreview::test_preview_after_upload FAILED [ 78%]
+tests/test_routes.py::TestElbowMethod::test_elbow_after_upload FAILED    [ 80%]
+tests/test_routes.py::TestClustering::test_clustering_after_upload FAILED [ 82%]
+tests/test_routes.py::TestInvalidKValues::test_invalid_k_too_small FAILED [ 84%]
+tests/test_routes.py::TestInvalidKValues::test_invalid_k_too_large FAILED [ 86%]
+tests/test_routes.py::TestDownloadSecurity::test_download_clustered_csv FAILED [ 89%]
+tests/test_routes.py::TestDownloadSecurity::test_download_invalid_filename PASSED [ 91%]
+tests/test_routes.py::TestReset::test_reset_experiment FAILED            [ 93%]
+tests/test_routes.py::TestReset::test_reset_all FAILED                   [ 95%]
+tests/test_routes.py::TestAllowedFile::test_allowed_csv PASSED           [ 97%]
+tests/test_routes.py::TestAllowedFile::test_disallowed_extensions PASSED [100%]
+
+================================== FAILURES ===================================
+_______ TestCalculateMetrics.test_silhouette_invalid_too_many_clusters ________
+
+self = <test_clustering.TestCalculateMetrics object at 0x0000023EB2804FC0>
+
+    def test_silhouette_invalid_too_many_clusters(self):
+        """Test Silhouette Score invalid with more clusters than samples."""
+        # 6 clusters for 5 samples - should be invalid
+        X_small = np.random.randn(5, 2)
+>       kmeans, clusters = train_kmeans(
+            X_small, n_clusters=6,
+            random_state=42, n_init=10
+        )
+
+tests\test_clustering.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ml\kmeans_model.py:30: in train_kmeans
+    clusters = kmeans.fit_predict(X_scaled)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\cluster\_kmeans.py:1229: in fit_predict
+    return self.fit(X, sample_weight=sample_weight).labels_
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\base.py:1403: in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\cluster\_kmeans.py:1622: in fit
+    self._check_params_vs_input(X)
+.venv\Lib\site-packages\sklearn\cluster\_kmeans.py:1564: in _check_params_vs_input
+    super()._check_params_vs_input(X, default_n_init=10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = KMeans(n_clusters=6, n_init=10, random_state=42)
+X = array([[-1.41537074, -0.42064532],
+       [-0.34271452, -0.80227727],
+       [-0.16128571,  0.40405086],
+       [ 1.8861859 ,  0.17457781],
+       [ 0.25755039, -0.07444592]])
+default_n_init = 10
+
+    def _check_params_vs_input(self, X, default_n_init=None):
+        # n_clusters
+        if X.shape[0] < self.n_clusters:
+>           raise ValueError(
+                f"n_samples={X.shape[0]} should be >= n_clusters={self.n_clusters}."
+            )
+E           ValueError: n_samples=5 should be >= n_clusters=6.
+
+.venv\Lib\site-packages\sklearn\cluster\_kmeans.py:1031: ValueError
+_____________ TestClusterAnalysis.test_get_cluster_analysis_basic _____________
+
+self = <test_clustering.TestClusterAnalysis object at 0x0000023EB2860690>
+sample_df =     Annual Income (k$)  Spending Score (1-100)  Cluster
+0            50.479935               34.765569        0
+1     ...     47
+48           94.622049               89.312609       48
+49           26.689280               63.482724       49
+
+    def test_get_cluster_analysis_basic(self, sample_df):
+        """Test basic cluster analysis."""
+>       result = get_cluster_analysis(sample_df, 'Cluster',
+                                      ['Annual Income (k$)', 'Spending Score (1-100)'])
+
+tests\test_clustering.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ml\kmeans_model.py:73: in get_cluster_analysis
+    }).reset_index()
+       ^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\core\frame.py:8253: in reset_index
+    new_obj.insert(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self =          Annual Income (k$)  Spending Score (1-100)  Cluster
+Cluster                                                  ...                94.622049               89.312609        1
+49                26.689280               63.482724        1
+loc = 0, column = 'Cluster'
+value = array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16,
+       17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+       34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49])
+allow_duplicates = False
+
+    def insert(
+        self,
+        loc: int,
+        column: Hashable,
+        value: object,
+        allow_duplicates: bool = False,
+    ) -> None:
+        """
+        Insert column into DataFrame at specified location.
+    
+        Raises a ValueError if `column` is already contained in the DataFrame,
+        unless `allow_duplicates` is set to True.
+    
+        Parameters
+        ----------
+        loc : int
+            Insertion index. Must verify 0 <= loc <= len(columns).
+        column : str, number, or hashable object
+            Label of the inserted column.
+        value : Scalar, Series, or array-like
+            Content of the inserted column.
+        allow_duplicates : bool, default False
+            Allow duplicate column labels to be created.
+    
+        See Also
+        --------
+        Index.insert : Insert new item by index.
+    
+        Examples
+        --------
+        >>> df = pd.DataFrame({"col1": [1, 2], "col2": [3, 4]})
+        >>> df
+           col1  col2
+        0     1     3
+        1     2     4
+        >>> df.insert(1, "newcol", [99, 99])
+        >>> df
+           col1  newcol  col2
+        0     1      99     3
+        1     2      99     4
+        >>> df.insert(0, "col1", [100, 100], allow_duplicates=True)
+        >>> df
+           col1  col1  newcol  col2
+        0   100     1      99     3
+        1   100     2      99     4
+    
+        Notice that pandas uses index alignment in case of `value` from type `Series`:
+    
+        >>> df.insert(0, "col0", pd.Series([5, 6], index=[1, 2]))
+        >>> df
+           col0  col1  col1  newcol  col2
+        0   NaN   100     1      99     3
+        1   5.0   100     2      99     4
+        """
+        if allow_duplicates and not self.flags.allows_duplicate_labels:
+            raise ValueError(
+                "Cannot specify 'allow_duplicates=True' when "
+                "'self.flags.allows_duplicate_labels' is False."
+            )
+        if not allow_duplicates and column in self.columns:
+            # Should this be a different kind of error??
+>           raise ValueError(f"cannot insert {column}, already exists")
+E           ValueError: cannot insert Cluster, already exists
+
+.venv\Lib\site-packages\pandas\core\frame.py:6247: ValueError
+___________ TestClusterAnalysis.test_generate_segment_descriptions ____________
+
+self = <test_clustering.TestClusterAnalysis object at 0x0000023EB28607D0>
+sample_df =     Annual Income (k$)  Spending Score (1-100)  Cluster
+0            82.558961               89.110529        0
+1     ...     47
+48           74.667185               42.540406       48
+49           82.642377               25.525368       49
+
+    def test_generate_segment_descriptions(self, sample_df):
+        """Test segment description generation."""
+        # Add cluster column
+        df_with_clusters = sample_df.copy()
+        df_with_clusters['Cluster'] = [0, 1, 2, 3, 4] + [0] * 45
+    
+        stats = df_with_clusters.groupby('Cluster').agg({
+            'Annual Income (k$)': 'mean',
+            'Spending Score (1-100)': 'mean',
+        }).reset_index()
+    
+>       descriptions = generate_segment_descriptions({'cluster_stats': stats},
+                                                    ['Annual Income (k$)', 'Spending Score (1-100)'])
+
+tests\test_clustering.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+analysis = {'cluster_stats':    Cluster  Annual Income (k$)  Spending Score (1-100)
+0        0           67.008496               ...8.182712
+3        3           56.864004               10.304212
+4        4           31.595654               58.249734}
+feature_cols = ['Annual Income (k$)', 'Spending Score (1-100)']
+
+    def generate_segment_descriptions(analysis: pd.DataFrame,
+                                      feature_cols: list) -> pd.DataFrame:
+        """
+        Generate understandable segment descriptions based on actual cluster averages.
+        """
+        # Get min/max values for context
+>       income_min = analysis['avg_annual_income (k$)'].min()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'avg_annual_income (k$)'
+
+ml\kmeans_model.py:92: KeyError
+__________ TestCreateClusterSummary.test_create_cluster_summary_csv ___________
+
+self = <test_clustering.TestCreateClusterSummary object at 0x0000023EB2860910>
+sample_df =     Annual Income (k$)  Spending Score (1-100)  Cluster
+0            45.257678               12.698318        0
+1     ...     47
+48           84.229821               35.740586       48
+49           38.957656               12.589635       49
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_create_cluster_summary_cs0')
+
+    def test_create_cluster_summary_csv(self, sample_df, tmp_path):
+        """Test creating cluster summary CSV."""
+>       result = get_cluster_analysis(sample_df, 'Cluster',
+                                      ['Annual Income (k$)', 'Spending Score (1-100)'])
+
+tests\test_clustering.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ml\kmeans_model.py:73: in get_cluster_analysis
+    }).reset_index()
+       ^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\core\frame.py:8253: in reset_index
+    new_obj.insert(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self =          Annual Income (k$)  Spending Score (1-100)  Cluster
+Cluster                                                  ...                84.229821               35.740586        1
+49                38.957656               12.589635        1
+loc = 0, column = 'Cluster'
+value = array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16,
+       17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+       34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49])
+allow_duplicates = False
+
+    def insert(
+        self,
+        loc: int,
+        column: Hashable,
+        value: object,
+        allow_duplicates: bool = False,
+    ) -> None:
+        """
+        Insert column into DataFrame at specified location.
+    
+        Raises a ValueError if `column` is already contained in the DataFrame,
+        unless `allow_duplicates` is set to True.
+    
+        Parameters
+        ----------
+        loc : int
+            Insertion index. Must verify 0 <= loc <= len(columns).
+        column : str, number, or hashable object
+            Label of the inserted column.
+        value : Scalar, Series, or array-like
+            Content of the inserted column.
+        allow_duplicates : bool, default False
+            Allow duplicate column labels to be created.
+    
+        See Also
+        --------
+        Index.insert : Insert new item by index.
+    
+        Examples
+        --------
+        >>> df = pd.DataFrame({"col1": [1, 2], "col2": [3, 4]})
+        >>> df
+           col1  col2
+        0     1     3
+        1     2     4
+        >>> df.insert(1, "newcol", [99, 99])
+        >>> df
+           col1  newcol  col2
+        0     1      99     3
+        1     2      99     4
+        >>> df.insert(0, "col1", [100, 100], allow_duplicates=True)
+        >>> df
+           col1  col1  newcol  col2
+        0   100     1      99     3
+        1   100     2      99     4
+    
+        Notice that pandas uses index alignment in case of `value` from type `Series`:
+    
+        >>> df.insert(0, "col0", pd.Series([5, 6], index=[1, 2]))
+        >>> df
+           col0  col1  col1  newcol  col2
+        0   NaN   100     1      99     3
+        1   5.0   100     2      99     4
+        """
+        if allow_duplicates and not self.flags.allows_duplicate_labels:
+            raise ValueError(
+                "Cannot specify 'allow_duplicates=True' when "
+                "'self.flags.allows_duplicate_labels' is False."
+            )
+        if not allow_duplicates and column in self.columns:
+            # Should this be a different kind of error??
+>           raise ValueError(f"cannot insert {column}, already exists")
+E           ValueError: cannot insert Cluster, already exists
+
+.venv\Lib\site-packages\pandas\core\frame.py:6247: ValueError
+___________________ TestLoadDataset.test_load_custom_sample ___________________
+
+self = <test_preprocessing.TestLoadDataset object at 0x0000023EB2860F50>
+
+    def test_load_custom_sample(self):
+        """Test loading a custom sample DataFrame."""
+>       df = load_dataset(pd.DataFrame({
+            'A': [1, 2, 3],
+            'B': [4, 5, 6]
+        }))
+
+tests\test_preprocessing.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ml\preprocessing.py:17: in load_dataset
+    df = pd.read_csv(filepath)
+         ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\io\parsers\readers.py:1876: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\io\parsers\readers.py:425: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\io\parsers\readers.py:2731: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pandas\io\parsers\readers.py:2998: in _make_engine
+    self.handles = get_handle(
+.venv\Lib\site-packages\pandas\io\common.py:782: in get_handle
+    ioargs = _get_filepath_or_buffer(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+filepath_or_buffer =    A  B
+0  1  4
+1  2  5
+2  3  6, encoding = 'utf-8'
+compression = {'method': None}, mode = 'rb', storage_options = None
+
+    def _get_filepath_or_buffer(
+        filepath_or_buffer: FilePath | BaseBuffer,
+        encoding: str = "utf-8",
+        compression: CompressionOptions | None = None,
+        mode: str = "r",
+        storage_options: StorageOptions | None = None,
+    ) -> IOArgs:
+        """
+        If the filepath_or_buffer is a url, translate and return the buffer.
+        Otherwise passthrough.
+    
+        Parameters
+        ----------
+        filepath_or_buffer : a url, filepath (str or pathlib.Path),
+                             or buffer
+    
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and
+            'filepath_or_buffer' is path-like, then detect compression from the
+            following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+        encoding : the encoding to use to decode bytes, default is 'utf-8'
+        mode : str, optional
+    
+        storage_options : dict, optional
+            Extra options that make sense for a particular storage connection, e.g.
+            host, port, username, password, etc. For HTTP(S) URLs the key-value pairs
+            are forwarded to ``urllib.request.Request`` as header options. For other
+            URLs (e.g. starting with "s3://", and "gcs://") the key-value pairs are
+            forwarded to ``fsspec.open``. Please see ``fsspec`` and ``urllib`` for more
+            details, and for more examples on storage options refer `here
+            <https://pandas.pydata.org/docs/user_guide/io.html?
+            highlight=storage_options#reading-writing-remote-files>`_.
+    
+    
+        Returns the dataclass IOArgs.
+        """
+        filepath_or_buffer = stringify_path(filepath_or_buffer)
+    
+        # handle compression dict
+        compression_method, compression = get_compression_method(compression)
+        compression_method = infer_compression(filepath_or_buffer, compression_method)
+    
+        # GH21227 internal compression is not used for non-binary handles.
+        if compression_method and hasattr(filepath_or_buffer, "write") and "b" not in mode:
+            warnings.warn(
+                "compression has no effect when passing a non-binary object as input.",
+                RuntimeWarning,
+                stacklevel=find_stack_level(),
+            )
+            compression_method = None
+    
+        compression = dict(compression, method=compression_method)
+    
+        # bz2 and xz do not write the byte order mark for utf-16 and utf-32
+        # print a warning when writing such files
+        if (
+            "w" in mode
+            and compression_method in ["bz2", "xz"]
+            and encoding in ["utf-16", "utf-32"]
+        ):
+            warnings.warn(
+                f"{compression_method} will not write the byte order mark for {encoding}",
+                UnicodeWarning,
+                stacklevel=find_stack_level(),
+            )
+    
+        if "a" in mode and compression_method in ["zip", "tar"]:
+            # GH56778
+            warnings.warn(
+                "zip and tar do not support mode 'a' properly. "
+                "This combination will result in multiple files with same name "
+                "being added to the archive.",
+                RuntimeWarning,
+                stacklevel=find_stack_level(),
+            )
+    
+        # Use binary mode when converting path-like objects to file-like objects (fsspec)
+        # except when text mode is explicitly requested. The original mode is returned if
+        # fsspec is not used.
+        fsspec_mode = mode
+        if "t" not in fsspec_mode and "b" not in fsspec_mode:
+            fsspec_mode += "b"
+    
+        if isinstance(filepath_or_buffer, str) and is_url(filepath_or_buffer):
+            # TODO: fsspec can also handle HTTP via requests, but leaving this
+            # unchanged. using fsspec appears to break the ability to infer if the
+            # server responded with gzipped data
+            storage_options = storage_options or {}
+    
+            # waiting until now for importing to match intended lazy logic of
+            # urlopen function defined elsewhere in this module
+            import urllib.request
+    
+            # assuming storage_options is to be interpreted as headers
+            req_info = urllib.request.Request(filepath_or_buffer, headers=storage_options)
+            with urlopen(req_info) as req:
+                content_encoding = req.headers.get("Content-Encoding", None)
+                if content_encoding == "gzip":
+                    # Override compression based on Content-Encoding header
+                    compression = {"method": "gzip"}
+                reader = BytesIO(req.read())
+            return IOArgs(
+                filepath_or_buffer=reader,
+                encoding=encoding,
+                compression=compression,
+                should_close=True,
+                mode=fsspec_mode,
+            )
+    
+        if is_fsspec_url(filepath_or_buffer):
+            assert isinstance(
+                filepath_or_buffer, str
+            )  # just to appease mypy for this branch
+            # two special-case s3-like protocols; these have special meaning in Hadoop,
+            # but are equivalent to just "s3" from fsspec's point of view
+            # cc #11071
+            if filepath_or_buffer.startswith("s3a://"):
+                filepath_or_buffer = filepath_or_buffer.replace("s3a://", "s3://")
+            if filepath_or_buffer.startswith("s3n://"):
+                filepath_or_buffer = filepath_or_buffer.replace("s3n://", "s3://")
+            fsspec = import_optional_dependency("fsspec")
+    
+            # If botocore is installed we fallback to reading with anon=True
+            # to allow reads from public buckets
+            err_types_to_retry_with_anon: list[Any] = []
+            try:
+                import_optional_dependency("botocore")
+                from botocore.exceptions import (
+                    ClientError,
+                    NoCredentialsError,
+                )
+    
+                err_types_to_retry_with_anon = [
+                    ClientError,
+                    NoCredentialsError,
+                    PermissionError,
+                ]
+            except ImportError:
+                pass
+    
+            try:
+                open_file = fsspec.open(
+                    filepath_or_buffer, mode=fsspec_mode, **(storage_options or {})
+                )
+                file_obj = open_file.open()
+            # GH 34626 Reads from Public Buckets without Credentials needs anon=True
+            except tuple(err_types_to_retry_with_anon):
+                if storage_options is None:
+                    storage_options = {"anon": True}
+                else:
+                    # don't mutate user input.
+                    storage_options = dict(storage_options)
+                    storage_options["anon"] = True
+                open_file = fsspec.open(
+                    filepath_or_buffer, mode=fsspec_mode, **(storage_options or {})
+                )
+                file_obj = open_file.open()
+    
+            return IOArgs(
+                filepath_or_buffer=file_obj,
+                encoding=encoding,
+                compression=compression,
+                close_handles=[open_file],
+                should_close=True,
+                mode=fsspec_mode,
+            )
+        elif storage_options:
+            raise ValueError(
+                "storage_options passed with file object or non-fsspec file path"
+            )
+    
+        if isinstance(filepath_or_buffer, (str, bytes, mmap.mmap)):
+            return IOArgs(
+                filepath_or_buffer=_expand_user(filepath_or_buffer),
+                encoding=encoding,
+                compression=compression,
+                should_close=False,
+                mode=mode,
+            )
+    
+        if not (
+            hasattr(filepath_or_buffer, "read") or hasattr(filepath_or_buffer, "write")
+        ):
+            msg = f"Invalid file path or buffer object type: {type(filepath_or_buffer)}"
+>           raise ValueError(msg)
+E           ValueError: Invalid file path or buffer object type: <class 'pandas.DataFrame'>
+
+.venv\Lib\site-packages\pandas\io\common.py:502: ValueError
+________________ TestFeatureColumns.test_get_numerical_columns ________________
+
+self = <test_preprocessing.TestFeatureColumns object at 0x0000023EB2861090>
+sample_df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   29                  2...                      3
+99         100  Female   43                  66                      23
+
+[100 rows x 5 columns]
+
+    def test_get_numerical_columns(self, sample_df):
+        """Test detecting numerical columns."""
+        num_cols = get_numerical_columns(sample_df)
+        assert 'Age' in num_cols
+        assert 'Annual Income (k$)' in num_cols
+        assert 'Spending Score (1-100)' in num_cols
+        assert 'Gender' not in num_cols
+>       assert 'CustomerID' not in num_cols
+E       AssertionError: assert 'CustomerID' not in ['CustomerID', 'Age', 'Annual Income (k$)', 'Spending Score (1-100)']
+
+tests\test_preprocessing.py:75: AssertionError
+_______________ TestFeatureColumns.test_get_categorical_columns _______________
+
+self = <test_preprocessing.TestFeatureColumns object at 0x0000023EB28611D0>
+sample_df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   63                  2...                     90
+99         100  Female   37                  71                      75
+
+[100 rows x 5 columns]
+
+    def test_get_categorical_columns(self, sample_df):
+        """Test detecting categorical columns."""
+        cat_cols = get_categorical_columns(sample_df)
+        assert 'Gender' in cat_cols
+>       assert 'CustomerID' in cat_cols
+E       AssertionError: assert 'CustomerID' in ['Gender']
+
+tests\test_preprocessing.py:81: AssertionError
+______________ TestPreprocessing.test_preprocess_data_transform _______________
+
+self = <test_preprocessing.TestPreprocessing object at 0x0000023EB28616D0>
+sample_df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   58                  2...                     58
+99         100  Female   64                  61                      21
+
+[100 rows x 5 columns]
+
+    def test_preprocess_data_transform(self, sample_df):
+        """Test transforming with existing scaler."""
+        X_scaled, scaler = preprocess_data(sample_df, ['Age', 'Annual Income (k$)'], fit=True)
+>       X_new, _ = preprocess_data(sample_df, ['Age', 'Annual Income (k$)'], fit=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_preprocessing.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   58                  2...                     58
+99         100  Female   64                  61                      21
+
+[100 rows x 5 columns]
+feature_cols = ['Age', 'Annual Income (k$)'], scaler = None, fit = False
+
+    def preprocess_data(df: pd.DataFrame, feature_cols: list, scaler=None, fit: bool = True) -> tuple:
+        """
+        Apply StandardScaler preprocessing.
+    
+        Preserves the original preprocessing approach from the notebook.
+        Returns scaled data and the scaler object.
+        """
+        # Select only the specified features
+        X = df[feature_cols].values
+    
+        if fit:
+            scaler = StandardScaler()
+            X_scaled = scaler.fit_transform(X)
+        else:
+            if scaler is None:
+>               raise ValueError("Scaler must be provided when fit=False")
+E               ValueError: Scaler must be provided when fit=False
+
+ml\preprocessing.py:85: ValueError
+_____________________ TestCSVUpload.test_upload_valid_csv _____________________
+
+self = <test_routes.TestCSVUpload object at 0x0000023EB3DD8B90>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_upload_valid_csv0')
+
+        def test_upload_valid_csv(self, client, tmp_path):
+            """Test uploading a valid CSV file."""
+            # Create a temporary CSV file
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80
+    3,Male,45,70,60"""
+    
+            csv_file = tmp_path / "test.csv"
+            csv_file.write_text(csv_content)
+    
+            data = {
+                'file': (csv_file.open('r'), 'test.csv')
+            }
+>           response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB90C1400>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80\n3,Male,45,70,60', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+_________________ TestCSVUpload.test_upload_invalid_extension _________________
+
+self = <test_routes.TestCSVUpload object at 0x0000023EB3DD8CD0>
+client = <FlaskClient <Flask 'app'>>
+
+    def test_upload_invalid_extension(self, client):
+        """Test uploading a file with invalid extension."""
+        # Create a text file
+        txt_file = os.path.join(tmp_path if 'tmp_path' in dir() else '/tmp', "test.txt")
+        with open(txt_file, 'w') as f:
+            f.write("not a csv")
+    
+        data = {
+            'file': (open(txt_file, 'r'), 'test.txt')
+        }
+>       response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB7F29450>
+event = Data(data='not a csv', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+________________ TestDatasetPreview.test_preview_after_upload _________________
+
+self = <test_routes.TestDatasetPreview object at 0x0000023EB3DD8F50>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_preview_after_upload0')
+
+        def test_preview_after_upload(self, client, tmp_path):
+            """Test dataset preview after upload."""
+            # Create valid CSV
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            # Upload first
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB9208180>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+___________________ TestElbowMethod.test_elbow_after_upload ___________________
+
+self = <test_routes.TestElbowMethod object at 0x0000023EB3DD9090>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_elbow_after_upload0')
+
+        def test_elbow_after_upload(self, client, tmp_path):
+            """Test Elbow Method after dataset upload."""
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80
+    3,Male,45,70,60
+    4,Female,50,55,90
+    5,Male,35,65,75"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            # Upload
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB9208510>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80\n3,Male,45,70,60\n4,Female,50,55,90\n5,Male,35,65,75', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+_________________ TestClustering.test_clustering_after_upload _________________
+
+self = <test_routes.TestClustering object at 0x0000023EB3DD91D0>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_clustering_after_upload0')
+
+        def test_clustering_after_upload(self, client, tmp_path):
+            """Test clustering after dataset upload."""
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80
+    3,Male,45,70,60
+    4,Female,50,55,90
+    5,Male,35,65,75"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            # Upload
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB3E3F650>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80\n3,Male,45,70,60\n4,Female,50,55,90\n5,Male,35,65,75', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+_________________ TestInvalidKValues.test_invalid_k_too_small _________________
+
+self = <test_routes.TestInvalidKValues object at 0x0000023EB3DD9310>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_invalid_k_too_small0')
+
+        def test_invalid_k_too_small(self, client, tmp_path):
+            """Test K value less than 2."""
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB91C89E0>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+_________________ TestInvalidKValues.test_invalid_k_too_large _________________
+
+self = <test_routes.TestInvalidKValues object at 0x0000023EB3DD9450>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_invalid_k_too_large0')
+
+        def test_invalid_k_too_large(self, client, tmp_path):
+            """Test K value larger than half the samples."""
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB91C8E20>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+______________ TestDownloadSecurity.test_download_clustered_csv _______________
+
+self = <test_routes.TestDownloadSecurity object at 0x0000023EB3DD9590>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_download_clustered_csv0')
+
+        def test_download_clustered_csv(self, client, tmp_path):
+            """Test downloading clustered customer CSV."""
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70
+    2,Female,35,60,80"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB9327550>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70\n2,Female,35,60,80', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+_______________________ TestReset.test_reset_experiment _______________________
+
+self = <test_routes.TestReset object at 0x0000023EB3DD8E10>
+client = <FlaskClient <Flask 'app'>>
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-0/test_reset_experiment0')
+
+        def test_reset_experiment(self, client, tmp_path):
+            """Test resetting a specific experiment."""
+            csv_content = """CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)
+    1,Male,30,50,70"""
+    
+            csv_file = os.path.join(tmp_path, "test.csv")
+            with open(csv_file, 'w') as f:
+                f.write(csv_content)
+    
+            data = {'file': (open(csv_file, 'r'), 'test.csv')}
+>           upload_response = client.post('/api/upload', data=data, content_type='multipart/form-data')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:228: in open
+    request = self._request_from_builder_args(args, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:200: in _request_from_builder_args
+    return builder.get_request()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:768: in get_request
+    return cls(self.get_environ())
+               ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:692: in get_environ
+    input_stream, content_length, boundary = stream_encode_multipart(
+.venv\Lib\site-packages\werkzeug\test.py:132: in stream_encode_multipart
+    write_binary(encoder.send_event(Data(data=chunk, more_data=True)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <werkzeug.sansio.multipart.MultipartEncoder object at 0x0000023EB9325B50>
+event = Data(data='CustomerID,Gender,Age,Annual Income (k$),Spending Score (1-100)\n1,Male,30,50,70', more_data=True)
+
+    def send_event(self, event: Event) -> bytes:
+        if isinstance(event, Preamble) and self.state == State.PREAMBLE:
+            self.state = State.PART
+            return event.data
+        elif isinstance(event, (Field, File)) and self.state in {
+            State.PREAMBLE,
+            State.PART,
+            State.DATA,
+        }:
+            data = b"\r\n--" + self.boundary + b"\r\n"
+            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+            if isinstance(event, File):
+                data += b'; filename="%s"' % event.filename.encode()
+            data += b"\r\n"
+            for name, value in t.cast(Field, event).headers:
+                if name.lower() != "content-disposition":
+                    data += f"{name}: {value}\r\n".encode()
+            self.state = State.DATA_START
+            return data
+        elif isinstance(event, Data) and self.state == State.DATA_START:
+            self.state = State.DATA
+            if len(event.data) > 0:
+>               return b"\r\n" + event.data
+                       ^^^^^^^^^^^^^^^^^^^^
+E               TypeError: can't concat str to bytes
+
+.venv\Lib\site-packages\werkzeug\sansio\multipart.py:328: TypeError
+__________________________ TestReset.test_reset_all ___________________________
+
+self = <test_routes.TestReset object at 0x0000023EB3DD9810>
+client = <FlaskClient <Flask 'app'>>
+
+    def test_reset_all(self, client):
+        """Test resetting all experiments."""
+        # Just test that the endpoint exists and doesn't crash
+>       response = client.post('/api/reset', json={})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_routes.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+.venv\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route('/api/reset', methods=['POST'])
+    def reset_experiment():
+        """Reset experiment state for new analysis."""
+        experiment_id = request.json.get('experiment_id')
+    
+        if experiment_id and experiment_id in experiments:
+            # Clean up output files
+            exp = experiments[experiment_id]
+            for f in glob.glob(os.path.join(output_dir, f"*{experiment_id}*")):
+                try:
+                    os.remove(f)
+                except:
+                    pass
+    
+            # Remove experiment
+            del experiments[experiment_id]
+    
+            return jsonify({
+                'success': True,
+                'message': 'Experiment reset successfully'
+            })
+    
+        # Reset all experiments
+>       for f in glob.glob(os.path.join(output_dir, "*.csv")) + glob.glob(os.path.join(output_dir, "*.json")):
+                                        ^^^^^^^^^^
+E       NameError: name 'output_dir' is not defined
+
+app.py:515: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_clustering.py::TestCalculateMetrics::test_silhouette_invalid_too_many_clusters
+FAILED tests/test_clustering.py::TestClusterAnalysis::test_get_cluster_analysis_basic
+FAILED tests/test_clustering.py::TestClusterAnalysis::test_generate_segment_descriptions
+FAILED tests/test_clustering.py::TestCreateClusterSummary::test_create_cluster_summary_csv
+FAILED tests/test_preprocessing.py::TestLoadDataset::test_load_custom_sample
+FAILED tests/test_preprocessing.py::TestFeatureColumns::test_get_numerical_columns
+FAILED tests/test_preprocessing.py::TestFeatureColumns::test_get_categorical_columns
+FAILED tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_transform
+FAILED tests/test_routes.py::TestCSVUpload::test_upload_valid_csv - TypeError...
+FAILED tests/test_routes.py::TestCSVUpload::test_upload_invalid_extension - T...
+FAILED tests/test_routes.py::TestDatasetPreview::test_preview_after_upload - ...
+FAILED tests/test_routes.py::TestElbowMethod::test_elbow_after_upload - TypeE...
+FAILED tests/test_routes.py::TestClustering::test_clustering_after_upload - T...
+FAILED tests/test_routes.py::TestInvalidKValues::test_invalid_k_too_small - T...
+FAILED tests/test_routes.py::TestInvalidKValues::test_invalid_k_too_large - T...
+FAILED tests/test_routes.py::TestDownloadSecurity::test_download_clustered_csv
+FAILED tests/test_routes.py::TestReset::test_reset_experiment - TypeError: ca...
+FAILED tests/test_routes.py::TestReset::test_reset_all - NameError: name 'out...
+======================== 18 failed, 28 passed in 5.71s ========================

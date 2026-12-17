@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Customer Segmentation System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="11" width="18" height="2" rx="2"/>
+                        <rect x="3" y="3" width="18" height="2" rx="2"/>
+                        <rect x="11" y="3" width="2" height="18" rx="2"/>
+                        <rect x="3" y="15" width="2" height="5" rx="2"/>
+                    </svg>
+                    <span>Smart Segmentation</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" id="dashboard-link" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3v18h18V3H3zm2 7h6v6H5V10zm5-4h2v2H8V6zm5 12h-2v-2h2v2zm-6-8h2v2H5v-2zm0 4h2v2H5v-2zm-6-8h2v2H5v-2zm0 4h2v2H5v-2zm4-8v2h-6v-2h6zm0 4v2h-6v-2h6z"/></svg> Dashboard</a></li>
+                <li><a href="#" id="upload-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V9h2v4h6zM13 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5zM15 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5z"/></svg> Upload</a></li>
+                <li><a href="#" id="results-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v8H3v-2h4v4h5v-4h4v-2h-2v-8H3v2zm4-4h2v2h-2v-2zm4 4h2v2h-2v-2zm-6 12v-2h2v2h-2v-2zm0-4v-2h2v2h-2v-2zm6 12H9v-2h2v2H9v-2h-2zm0-4v-2h2v2h-2v2zm6-12H3v-2h2v2H3v-2h2v2zm6 12H3v-2h2v2H3v-2h2v2zm6-12H3v-2h2v2H3v-2h2v2z"/></svg> Results</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Overview -->
+            <section class="dashboard-overview" id="dashboard-section">
+                <div class="welcome-box">
+                    <h1>Smart Customer Segmentation</h1>
+                    <p>Upload a customer dataset to perform K-Means clustering analysis</p>
+                    <div class="welcome-features">
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                            </svg>
+                            <span>Dataset Upload</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16h6v-4H9zM9 6h4v4H9zM9 12h4v4H9zM9 20h4v4H9z"/>
+                            </svg>
+                            <span>K-Means Clustering</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 13h2v8H3v-2h4v4h5v-4h4v-2h-2v-8H3v2zm4-4h2v2h-2v-2zm4 4h2v2h-2v-2zm-6 12v-2h2v2h-2v-2zm0-4v-2h2v2h-2v-2zm6 12H9v-2h2v2H9v-2h-2zm0-4v-2h2v2h-2v2zm6-12H3v-2h2v2H3v-2h2v2zm6 12H3v-2h2v2H3v-2h2v2zm6-12H3v-2h2v2H3v-2h2v2z"/>
+                            </svg>
+                            <span>Elbow Method</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section" id="upload-section">
+                <div class="section-header">
+                    <h2>Dataset Upload</h2>
+                    <button class="btn btn-secondary" onclick="resetExperiment()">Reset</button>
+                </div>
+                <div class="upload-box">
+                    <input type="file" id="csv-upload" accept=".csv" class="file-input">
+                    <label for="csv-upload" class="upload-label">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V9h2v4h6zM13 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5zM15 31c-1 0-2-.5-2-1.5V16.5c0-1 .5-2 2-2h2c.5 0 1 .5 1 1v12.5c0 1-1.5 1.5-2 1.5z"/>
+                        </svg>
+                        <span>Select CSV File</span>
+                    </label>
+                    <div class="upload-hint">CSV only. Max 16MB. Mall_Customers.csv recommended.</div>
+                </div>
+                <div class="upload-status" id="upload-status"></div>
+            </section>
+
+            <!-- Dataset Preview Section -->
+            <section class="preview-section" id="preview-section">
+                <div class="section-header">
+                    <h2>Dataset Preview</h2>
+                    <button class="btn btn-secondary" onclick="resetExperiment()">Reset</button>
+                </div>
+                <div class="data-table">
+                    <div class="table-header">
+                        <span>Rows: <span id="row-count">0</span></span>
+                        <span>Columns: <span id="col-count">0</span></span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CustomerID</th>
+                                <th>Gender</th>
+                                <th>Age</th>
+                                <th>Annual Income (k$)</th>
+                                <th>Spending Score (1-100)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-preview-table"></tbody>
+                    </table>
+                </div>
+                <div class="column-info">
+                    <div class="column-group">
+                        <h3>Numerical Columns</h3>
+                        <div id="numerical-columns" class="chip-list">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                    <div class="column-group">
+                        <h3>Categorical Columns</h3>
+                        <div id="categorical-columns" class="chip-list">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+                <div class="workflow-actions">
+                    <button class="btn btn-primary" id="run-elbow" type="button">Run Elbow Method</button>
+                    <button class="btn btn-primary" id="run-clustering" type="button">Train K-Means</button>
+                    <span id="training-status" role="status" aria-live="polite"></span>
+                </div>
+            </section>
+
+            <!-- Clustering Configuration Section -->
+            <section class="config-section" id="config-section">
+                <div class="section-header">
+                    <h2>Clustering Configuration</h2>
+                </div>
+                <div class="config-controls">
+                    <div class="control-group">
+                        <label for="n-clusters">Number of Clusters (K)</label>
+                        <input type="number" id="n-clusters" min="2" max="20" value="5" class="control-input">
+                    </div>
+                    <div class="control-group">
+                        <label for="random-state">Random State</label>
+                        <input type="number" id="random-state" value="42" class="control-input">
+                    </div>
+                    <div class="control-group">
+                        <label for="n-init">Initializations (n_init)</label>
+                        <input type="number" id="n-init" value="10" min="1" class="control-input">
+                    </div>
+                    <div class="control-group">
+                        <label for="init-method">Initialization</label>
+                        <select id="init-method" class="control-select">
+                            <option value="k-means++">k-means++</option>
+                            <option value="random">random</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Elbow Method Section -->
+            <section class="elbow-section" id="elbow-section">
+                <div class="section-header">
+                    <h2>Elbow Method Analysis</h2>
+                </div>
+                <div class="elbow-chart-container">
+                    <canvas id="elbow-chart"></canvas>
+                    <div class="elbow-info">
+                        <p>How to interpret: Look for the "elbow" point where inertia starts diminishing at a slower rate. This is a decision-support technique - the application doesn't automatically identify the mathematically perfect K.</p>
+                        <p id="elbow-interpretation"></p>
+                        <p><strong>Suggested K:</strong> <span id="suggested-k">5</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clustering Results Section -->
+            <section class="results-section" id="results-section">
+                <div class="section-header">
+                    <h2>Clustering Results</h2>
+                </div>
+                <div class="metrics-display">
+                    <div class="metric-card">
+                        <h3>Number of Clusters</h3>
+                        <div class="metric-value" id="metric-k"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Silhouette Score</h3>
+                        <div class="metric-value" id="metric-silhouette"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Inertia</h3>
+                        <div class="metric-value" id="metric-inertia"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Iterations</h3>
+                        <div class="metric-value" id="metric-iterations"></div>
+                    </div>
+                </div>
+                <p id="results-overview"></p>
+                <div class="elbow-chart-container"><canvas id="cluster-chart"></canvas></div>
+                <details class="assignments-panel">
+                    <summary id="assignments-summary">Customer cluster assignments</summary>
+                    <div class="data-table assignments-table"><table><thead id="assignments-head"></thead><tbody id="assignments-body"></tbody></table></div>
+                </details>
+            </section>
+
+            <!-- Customer Segments Section -->
+            <section class="segments-section" id="segments-section">
+                <div class="section-header">
+                    <h2>Customer Segments</h2>
+                </div>
+                <div class="segments-grid" id="segments-grid">
+                    <!-- Will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Model Evaluation Section -->
+            <section class="evaluation-section" id="evaluation-section">
+                <div class="section-header">
+                    <h2>Model Evaluation</h2>
+                </div>
+                <div class="evaluation-metrics" id="evaluation-metrics">
+                    <!-- Will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Download Reports Section -->
+            <section class="download-section" id="download-section">
+                <div class="section-header">
+                    <h2>Download Reports</h2>
+                </div>
+                <div class="download-options">
+                    <div class="download-option">
+                        <button class="btn btn-download" onclick="downloadFile('clustered')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 14l-8 8v-3H9v3l-8-8q-.5-.3-1-.3t-1-.2h-4c-.6 0-1 .2-1 .3v23c0 .5.2 1 .5.8l12 6c.3.1.5-.1.5-.4v-23q0-.3-.2-.5l-1-1q-.4-1.5-1.2-2.7t-1.7-1.2h-5l-5 2.5v-15.5L9 18v2h5l5-4.5 5 4.5v2.5l7 2.5c.3.1.5-.2.5-.5v-23q0-.7-.5-1.2z"/>
+                            </svg>
+                            Clustered Customer CSV
+                        </button>
+                    </div>
+                    <div class="download-option">
+                        <button class="btn btn-download" onclick="downloadFile('analysis')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 14l-8 8v-3H9v3l-8-8q-.5-.3-1-.3t-1-.2h-4c-.6 0-1 .2-1 .3v23c0 .5.2 1 .5.8l12 6c.3.1.5-.1.5-.4v-23q0-.3-.2-.5l-1-1q-.4-1.5-1.2-2.7t-1.7-1.2h-5l-5 2.5v-15.5L9 18v2h5l5-4.5 5 4.5v2.5l7 2.5c.3.1.5-.2.5-.5v-23q0-.7-.5-1.2z"/>
+                            </svg>
+                            Cluster Summary CSV
+                        </button>
+                    </div>
+                    <div class="download-option">
+                        <button class="btn btn-download" onclick="downloadFile('metrics')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 13l-1-1.5-1.9-1H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h4l2 3h12l2-3h4c1.1 0 2-.9 2-2v-5l-3-1.5-1.9 1H17c-1.1 0-2-.9-2-2V6c0-1.1-.9-2-2-2h-5c-.6 0-1-.2-1-.5l-1-1q-.4-1.5-1.2-2.7t-1.7-1.2h-4l-1.9 1H5c-.6 0-1 .2-1 .5l1 1q.4 1.5 1.2 2.7t1.7 1.2h4l1.9-1zM7.5 15l-1.5-1V5h1.5v6l1.5 1h-6zM7.5 9l-1.5-1V3h1.5v4l1.5 1h-6z"/>
+                            </svg>
+                            Model Metrics JSON
+                        </button>
+                    </div>
+                    <div class="download-option">
+                        <button class="btn btn-download" onclick="downloadFile('results')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 13h2v8H3v-2h4v4h5v-4h4v-2h-2v-8H3v2zm4-4h2v2h-2v-2zm4 4h2v2h-2v-2zm-6 12v-2h2v2h-2v-2zm0-4v-2h2v2h-2v-2zm6 12H9v-2h2v2H9v-2h-2zm0-4v-2h2v2h-2v2zm6-12H3v-2h2v2H3v-2h2v2zm6 12H3v-2h2v2H3v-2h2v2zm6-12H3v-2h2v2H3v-2h2v2z"/>
+                            </svg>
+                            Complete Clustering Results JSON
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- D:\ml project application\K-means application\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ml project application\K-means application
+collecting ... collected 14 items
+
+tests/test_preprocessing.py::TestLoadDataset::test_load_mall_customers PASSED [  7%]
+tests/test_preprocessing.py::TestLoadDataset::test_load_custom_sample PASSED [ 14%]
+tests/test_preprocessing.py::TestFeatureColumns::test_get_numerical_columns PASSED [ 21%]
+tests/test_preprocessing.py::TestFeatureColumns::test_get_categorical_columns FAILED [ 28%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_valid_features PASSED [ 35%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_excludes_customer_id PASSED [ 42%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_excludes_gender PASSED [ 50%]
+tests/test_preprocessing.py::TestFeatureValidation::test_validate_nonexistent_column PASSED [ 57%]
+tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_fit PASSED [ 64%]
+tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_transform FAILED [ 71%]
+tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_missing_values PASSED [ 78%]
+tests/test_preprocessing.py::TestFeatureMatrix::test_create_feature_matrix PASSED [ 85%]
+tests/test_preprocessing.py::TestIntegrationWithMallData::test_load_and_validate_mall PASSED [ 92%]
+tests/test_preprocessing.py::TestIntegrationWithMallData::test_validate_mall_features PASSED [100%]
+
+================================== FAILURES ===================================
+_______________ TestFeatureColumns.test_get_categorical_columns _______________
+
+self = <test_preprocessing.TestFeatureColumns object at 0x000001D309D00410>
+sample_df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   23                  8...                     62
+99         100  Female   21                  77                      71
+
+[100 rows x 5 columns]
+
+    def test_get_categorical_columns(self, sample_df):
+        """Test detecting categorical columns."""
+        cat_cols = get_categorical_columns(sample_df)
+        assert 'Gender' in cat_cols
+>       assert 'CustomerID' in cat_cols
+E       AssertionError: assert 'CustomerID' in ['Gender']
+
+tests\test_preprocessing.py:81: AssertionError
+______________ TestPreprocessing.test_preprocess_data_transform _______________
+
+self = <test_preprocessing.TestPreprocessing object at 0x000001D309D01090>
+sample_df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   41                  7...                     94
+99         100  Female   37                  67                      29
+
+[100 rows x 5 columns]
+
+    def test_preprocess_data_transform(self, sample_df):
+        """Test transforming with existing scaler."""
+        X_scaled, scaler = preprocess_data(sample_df, ['Age', 'Annual Income (k$)'], fit=True)
+>       X_new, _ = preprocess_data(sample_df, ['Age', 'Annual Income (k$)'], fit=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_preprocessing.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+df =     CustomerID  Gender  Age  Annual Income (k$)  Spending Score (1-100)
+0            1    Male   41                  7...                     94
+99         100  Female   37                  67                      29
+
+[100 rows x 5 columns]
+feature_cols = ['Age', 'Annual Income (k$)'], scaler = None, fit = False
+
+    def preprocess_data(df: pd.DataFrame, feature_cols: list, scaler=None, fit: bool = True) -> tuple:
+        """
+        Apply StandardScaler preprocessing.
+    
+        Preserves the original preprocessing approach from the notebook.
+        Returns scaled data and the scaler object.
+        """
+        # Select only the specified features
+        X = df[feature_cols].values
+    
+        if fit:
+            scaler = StandardScaler()
+            X_scaled = scaler.fit_transform(X)
+        else:
+            if scaler is None:
+>               raise ValueError("Scaler must be provided when fit=False")
+E               ValueError: Scaler must be provided when fit=False
+
+ml\preprocessing.py:97: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_preprocessing.py::TestFeatureColumns::test_get_categorical_columns
+FAILED tests/test_preprocessing.py::TestPreprocessing::test_preprocess_data_transform
+======================== 2 failed, 12 passed in 4.27s =========================

@@ -1,0 +1,6 @@
+cluster_id,customer_count,avg_annual_income_(k$),avg_spending_score_(1-100),segment_description
+0,81,55.2962962962963,49.51851851851852,"Low Income, Low Spending"
+1,39,86.53846153846153,82.12820512820512,"High Income, High Spending"
+2,22,25.727272727272727,79.36363636363636,"Low Income, High Spending"
+3,35,88.2,17.114285714285714,"High Income, Low Spending"
+4,23,26.304347826086957,20.91304347826087,"Low Income, Low Spending"

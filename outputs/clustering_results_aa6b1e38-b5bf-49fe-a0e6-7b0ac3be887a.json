@@ -1,0 +1,2726 @@
+{
+  "n_clusters": 5,
+  "n_samples": 200,
+  "selected_features": [
+    "Annual Income (k$)",
+    "Spending Score (1-100)"
+  ],
+  "metrics": {
+    "n_clusters": 5,
+    "n_samples": 200,
+    "n_features": 2,
+    "inertia": "65.5684",
+    "silhouette_score": "0.5547",
+    "silhouette_explanation": "Silhouette Score measures how similar an object is to its own cluster compared to other clusters. Range: -1 to 1, where higher indicates better-defined clusters.",
+    "iterations": "4 iterations"
+  },
+  "cluster_analysis": {
+    "cluster_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "customer_counts": [
+      81,
+      39,
+      22,
+      35,
+      23
+    ],
+    "avg_incomes": [
+      55.2962962962963,
+      86.53846153846153,
+      25.727272727272727,
+      88.2,
+      26.304347826086957
+    ],
+    "avg_spending": [
+      49.51851851851852,
+      82.12820512820512,
+      79.36363636363636,
+      17.114285714285714,
+      20.91304347826087
+    ],
+    "segment_descriptions": [
+      "Low Income, Low Spending",
+      "High Income, High Spending",
+      "Low Income, High Spending",
+      "High Income, Low Spending",
+      "Low Income, Low Spending"
+    ],
+    "cluster_stats": [
+      {
+        "cluster_id": 0,
+        "customer_count": 81,
+        "avg_annual_income_(k$)": 55.2962962963,
+        "avg_spending_score_(1-100)": 49.5185185185,
+        "segment_description": "Low Income, Low Spending"
+      },
+      {
+        "cluster_id": 1,
+        "customer_count": 39,
+        "avg_annual_income_(k$)": 86.5384615385,
+        "avg_spending_score_(1-100)": 82.1282051282,
+        "segment_description": "High Income, High Spending"
+      },
+      {
+        "cluster_id": 2,
+        "customer_count": 22,
+        "avg_annual_income_(k$)": 25.7272727273,
+        "avg_spending_score_(1-100)": 79.3636363636,
+        "segment_description": "Low Income, High Spending"
+      },
+      {
+        "cluster_id": 3,
+        "customer_count": 35,
+        "avg_annual_income_(k$)": 88.2,
+        "avg_spending_score_(1-100)": 17.1142857143,
+        "segment_description": "High Income, Low Spending"
+      },
+      {
+        "cluster_id": 4,
+        "customer_count": 23,
+        "avg_annual_income_(k$)": 26.3043478261,
+        "avg_spending_score_(1-100)": 20.9130434783,
+        "segment_description": "Low Income, Low Spending"
+      }
+    ]
+  },
+  "visualization": {
+    "x_feature": "Annual Income (k$)",
+    "y_feature": "Spending Score (1-100)",
+    "points": [
+      {
+        "x": 15.0,
+        "y": 39.0,
+        "cluster": 4
+      },
+      {
+        "x": 15.0,
+        "y": 81.0,
+        "cluster": 2
+      },
+      {
+        "x": 16.0,
+        "y": 6.0,
+        "cluster": 4
+      },
+      {
+        "x": 16.0,
+        "y": 77.0,
+        "cluster": 2
+      },
+      {
+        "x": 17.0,
+        "y": 40.0,
+        "cluster": 4
+      },
+      {
+        "x": 17.0,
+        "y": 76.0,
+        "cluster": 2
+      },
+      {
+        "x": 18.0,
+        "y": 6.0,
+        "cluster": 4
+      },
+      {
+        "x": 18.0,
+        "y": 94.0,
+        "cluster": 2
+      },
+      {
+        "x": 19.0,
+        "y": 3.0,
+        "cluster": 4
+      },
+      {
+        "x": 19.0,
+        "y": 72.0,
+        "cluster": 2
+      },
+      {
+        "x": 19.0,
+        "y": 14.0,
+        "cluster": 4
+      },
+      {
+        "x": 19.0,
+        "y": 99.0,
+        "cluster": 2
+      },
+      {
+        "x": 20.0,
+        "y": 15.0,
+        "cluster": 4
+      },
+      {
+        "x": 20.0,
+        "y": 77.0,
+        "cluster": 2
+      },
+      {
+        "x": 20.0,
+        "y": 13.0,
+        "cluster": 4
+      },
+      {
+        "x": 20.0,
+        "y": 79.0,
+        "cluster": 2
+      },
+      {
+        "x": 21.0,
+        "y": 35.0,
+        "cluster": 4
+      },
+      {
+        "x": 21.0,
+        "y": 66.0,
+        "cluster": 2
+      },
+      {
+        "x": 23.0,
+        "y": 29.0,
+        "cluster": 4
+      },
+      {
+        "x": 23.0,
+        "y": 98.0,
+        "cluster": 2
+      },
+      {
+        "x": 24.0,
+        "y": 35.0,
+        "cluster": 4
+      },
+      {
+        "x": 24.0,
+        "y": 73.0,
+        "cluster": 2
+      },
+      {
+        "x": 25.0,
+        "y": 5.0,
+        "cluster": 4
+      },
+      {
+        "x": 25.0,
+        "y": 73.0,
+        "cluster": 2
+      },
+      {
+        "x": 28.0,
+        "y": 14.0,
+        "cluster": 4
+      },
+      {
+        "x": 28.0,
+        "y": 82.0,
+        "cluster": 2
+      },
+      {
+        "x": 28.0,
+        "y": 32.0,
+        "cluster": 4
+      },
+      {
+        "x": 28.0,
+        "y": 61.0,
+        "cluster": 2
+      },
+      {
+        "x": 29.0,
+        "y": 31.0,
+        "cluster": 4
+      },
+      {
+        "x": 29.0,
+        "y": 87.0,
+        "cluster": 2
+      },
+      {
+        "x": 30.0,
+        "y": 4.0,
+        "cluster": 4
+      },
+      {
+        "x": 30.0,
+        "y": 73.0,
+        "cluster": 2
+      },
+      {
+        "x": 33.0,
+        "y": 4.0,
+        "cluster": 4
+      },
+      {
+        "x": 33.0,
+        "y": 92.0,
+        "cluster": 2
+      },
+      {
+        "x": 33.0,
+        "y": 14.0,
+        "cluster": 4
+      },
+      {
+        "x": 33.0,
+        "y": 81.0,
+        "cluster": 2
+      },
+      {
+        "x": 34.0,
+        "y": 17.0,
+        "cluster": 4
+      },
+      {
+        "x": 34.0,
+        "y": 73.0,
+        "cluster": 2
+      },
+      {
+        "x": 37.0,
+        "y": 26.0,
+        "cluster": 4
+      },
+      {
+        "x": 37.0,
+        "y": 75.0,
+        "cluster": 2
+      },
+      {
+        "x": 38.0,
+        "y": 35.0,
+        "cluster": 4
+      },
+      {
+        "x": 38.0,
+        "y": 92.0,
+        "cluster": 2
+      },
+      {
+        "x": 39.0,
+        "y": 36.0,
+        "cluster": 4
+      },
+      {
+        "x": 39.0,
+        "y": 61.0,
+        "cluster": 0
+      },
+      {
+        "x": 39.0,
+        "y": 28.0,
+        "cluster": 4
+      },
+      {
+        "x": 39.0,
+        "y": 65.0,
+        "cluster": 2
+      },
+      {
+        "x": 40.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 40.0,
+        "y": 47.0,
+        "cluster": 0
+      },
+      {
+        "x": 40.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 40.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 42.0,
+        "y": 52.0,
+        "cluster": 0
+      },
+      {
+        "x": 42.0,
+        "y": 60.0,
+        "cluster": 0
+      },
+      {
+        "x": 43.0,
+        "y": 54.0,
+        "cluster": 0
+      },
+      {
+        "x": 43.0,
+        "y": 60.0,
+        "cluster": 0
+      },
+      {
+        "x": 43.0,
+        "y": 45.0,
+        "cluster": 0
+      },
+      {
+        "x": 43.0,
+        "y": 41.0,
+        "cluster": 0
+      },
+      {
+        "x": 44.0,
+        "y": 50.0,
+        "cluster": 0
+      },
+      {
+        "x": 44.0,
+        "y": 46.0,
+        "cluster": 0
+      },
+      {
+        "x": 46.0,
+        "y": 51.0,
+        "cluster": 0
+      },
+      {
+        "x": 46.0,
+        "y": 46.0,
+        "cluster": 0
+      },
+      {
+        "x": 46.0,
+        "y": 56.0,
+        "cluster": 0
+      },
+      {
+        "x": 46.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 47.0,
+        "y": 52.0,
+        "cluster": 0
+      },
+      {
+        "x": 47.0,
+        "y": 59.0,
+        "cluster": 0
+      },
+      {
+        "x": 48.0,
+        "y": 51.0,
+        "cluster": 0
+      },
+      {
+        "x": 48.0,
+        "y": 59.0,
+        "cluster": 0
+      },
+      {
+        "x": 48.0,
+        "y": 50.0,
+        "cluster": 0
+      },
+      {
+        "x": 48.0,
+        "y": 48.0,
+        "cluster": 0
+      },
+      {
+        "x": 48.0,
+        "y": 59.0,
+        "cluster": 0
+      },
+      {
+        "x": 48.0,
+        "y": 47.0,
+        "cluster": 0
+      },
+      {
+        "x": 49.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 49.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 50.0,
+        "y": 49.0,
+        "cluster": 0
+      },
+      {
+        "x": 50.0,
+        "y": 56.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 47.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 54.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 53.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 48.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 52.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 51.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 41.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 44.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 57.0,
+        "cluster": 0
+      },
+      {
+        "x": 54.0,
+        "y": 46.0,
+        "cluster": 0
+      },
+      {
+        "x": 57.0,
+        "y": 58.0,
+        "cluster": 0
+      },
+      {
+        "x": 57.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 58.0,
+        "y": 60.0,
+        "cluster": 0
+      },
+      {
+        "x": 58.0,
+        "y": 46.0,
+        "cluster": 0
+      },
+      {
+        "x": 59.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 59.0,
+        "y": 41.0,
+        "cluster": 0
+      },
+      {
+        "x": 60.0,
+        "y": 49.0,
+        "cluster": 0
+      },
+      {
+        "x": 60.0,
+        "y": 40.0,
+        "cluster": 0
+      },
+      {
+        "x": 60.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 60.0,
+        "y": 52.0,
+        "cluster": 0
+      },
+      {
+        "x": 60.0,
+        "y": 47.0,
+        "cluster": 0
+      },
+      {
+        "x": 60.0,
+        "y": 50.0,
+        "cluster": 0
+      },
+      {
+        "x": 61.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 61.0,
+        "y": 49.0,
+        "cluster": 0
+      },
+      {
+        "x": 62.0,
+        "y": 41.0,
+        "cluster": 0
+      },
+      {
+        "x": 62.0,
+        "y": 48.0,
+        "cluster": 0
+      },
+      {
+        "x": 62.0,
+        "y": 59.0,
+        "cluster": 0
+      },
+      {
+        "x": 62.0,
+        "y": 55.0,
+        "cluster": 0
+      },
+      {
+        "x": 62.0,
+        "y": 56.0,
+        "cluster": 0
+      },
+      {
+        "x": 62.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 63.0,
+        "y": 50.0,
+        "cluster": 0
+      },
+      {
+        "x": 63.0,
+        "y": 46.0,
+        "cluster": 0
+      },
+      {
+        "x": 63.0,
+        "y": 43.0,
+        "cluster": 0
+      },
+      {
+        "x": 63.0,
+        "y": 48.0,
+        "cluster": 0
+      },
+      {
+        "x": 63.0,
+        "y": 52.0,
+        "cluster": 0
+      },
+      {
+        "x": 63.0,
+        "y": 54.0,
+        "cluster": 0
+      },
+      {
+        "x": 64.0,
+        "y": 42.0,
+        "cluster": 0
+      },
+      {
+        "x": 64.0,
+        "y": 46.0,
+        "cluster": 0
+      },
+      {
+        "x": 65.0,
+        "y": 48.0,
+        "cluster": 0
+      },
+      {
+        "x": 65.0,
+        "y": 50.0,
+        "cluster": 0
+      },
+      {
+        "x": 65.0,
+        "y": 43.0,
+        "cluster": 0
+      },
+      {
+        "x": 65.0,
+        "y": 59.0,
+        "cluster": 0
+      },
+      {
+        "x": 67.0,
+        "y": 43.0,
+        "cluster": 0
+      },
+      {
+        "x": 67.0,
+        "y": 57.0,
+        "cluster": 0
+      },
+      {
+        "x": 67.0,
+        "y": 56.0,
+        "cluster": 0
+      },
+      {
+        "x": 67.0,
+        "y": 40.0,
+        "cluster": 0
+      },
+      {
+        "x": 69.0,
+        "y": 58.0,
+        "cluster": 0
+      },
+      {
+        "x": 69.0,
+        "y": 91.0,
+        "cluster": 1
+      },
+      {
+        "x": 70.0,
+        "y": 29.0,
+        "cluster": 3
+      },
+      {
+        "x": 70.0,
+        "y": 77.0,
+        "cluster": 1
+      },
+      {
+        "x": 71.0,
+        "y": 35.0,
+        "cluster": 0
+      },
+      {
+        "x": 71.0,
+        "y": 95.0,
+        "cluster": 1
+      },
+      {
+        "x": 71.0,
+        "y": 11.0,
+        "cluster": 3
+      },
+      {
+        "x": 71.0,
+        "y": 75.0,
+        "cluster": 1
+      },
+      {
+        "x": 71.0,
+        "y": 9.0,
+        "cluster": 3
+      },
+      {
+        "x": 71.0,
+        "y": 75.0,
+        "cluster": 1
+      },
+      {
+        "x": 72.0,
+        "y": 34.0,
+        "cluster": 0
+      },
+      {
+        "x": 72.0,
+        "y": 71.0,
+        "cluster": 1
+      },
+      {
+        "x": 73.0,
+        "y": 5.0,
+        "cluster": 3
+      },
+      {
+        "x": 73.0,
+        "y": 88.0,
+        "cluster": 1
+      },
+      {
+        "x": 73.0,
+        "y": 7.0,
+        "cluster": 3
+      },
+      {
+        "x": 73.0,
+        "y": 73.0,
+        "cluster": 1
+      },
+      {
+        "x": 74.0,
+        "y": 10.0,
+        "cluster": 3
+      },
+      {
+        "x": 74.0,
+        "y": 72.0,
+        "cluster": 1
+      },
+      {
+        "x": 75.0,
+        "y": 5.0,
+        "cluster": 3
+      },
+      {
+        "x": 75.0,
+        "y": 93.0,
+        "cluster": 1
+      },
+      {
+        "x": 76.0,
+        "y": 40.0,
+        "cluster": 0
+      },
+      {
+        "x": 76.0,
+        "y": 87.0,
+        "cluster": 1
+      },
+      {
+        "x": 77.0,
+        "y": 12.0,
+        "cluster": 3
+      },
+      {
+        "x": 77.0,
+        "y": 97.0,
+        "cluster": 1
+      },
+      {
+        "x": 77.0,
+        "y": 36.0,
+        "cluster": 3
+      },
+      {
+        "x": 77.0,
+        "y": 74.0,
+        "cluster": 1
+      },
+      {
+        "x": 78.0,
+        "y": 22.0,
+        "cluster": 3
+      },
+      {
+        "x": 78.0,
+        "y": 90.0,
+        "cluster": 1
+      },
+      {
+        "x": 78.0,
+        "y": 17.0,
+        "cluster": 3
+      },
+      {
+        "x": 78.0,
+        "y": 88.0,
+        "cluster": 1
+      },
+      {
+        "x": 78.0,
+        "y": 20.0,
+        "cluster": 3
+      },
+      {
+        "x": 78.0,
+        "y": 76.0,
+        "cluster": 1
+      },
+      {
+        "x": 78.0,
+        "y": 16.0,
+        "cluster": 3
+      },
+      {
+        "x": 78.0,
+        "y": 89.0,
+        "cluster": 1
+      },
+      {
+        "x": 78.0,
+        "y": 1.0,
+        "cluster": 3
+      },
+      {
+        "x": 78.0,
+        "y": 78.0,
+        "cluster": 1
+      },
+      {
+        "x": 78.0,
+        "y": 1.0,
+        "cluster": 3
+      },
+      {
+        "x": 78.0,
+        "y": 73.0,
+        "cluster": 1
+      },
+      {
+        "x": 79.0,
+        "y": 35.0,
+        "cluster": 3
+      },
+      {
+        "x": 79.0,
+        "y": 83.0,
+        "cluster": 1
+      },
+      {
+        "x": 81.0,
+        "y": 5.0,
+        "cluster": 3
+      },
+      {
+        "x": 81.0,
+        "y": 93.0,
+        "cluster": 1
+      },
+      {
+        "x": 85.0,
+        "y": 26.0,
+        "cluster": 3
+      },
+      {
+        "x": 85.0,
+        "y": 75.0,
+        "cluster": 1
+      },
+      {
+        "x": 86.0,
+        "y": 20.0,
+        "cluster": 3
+      },
+      {
+        "x": 86.0,
+        "y": 95.0,
+        "cluster": 1
+      },
+      {
+        "x": 87.0,
+        "y": 27.0,
+        "cluster": 3
+      },
+      {
+        "x": 87.0,
+        "y": 63.0,
+        "cluster": 1
+      },
+      {
+        "x": 87.0,
+        "y": 13.0,
+        "cluster": 3
+      },
+      {
+        "x": 87.0,
+        "y": 75.0,
+        "cluster": 1
+      },
+      {
+        "x": 87.0,
+        "y": 10.0,
+        "cluster": 3
+      },
+      {
+        "x": 87.0,
+        "y": 92.0,
+        "cluster": 1
+      },
+      {
+        "x": 88.0,
+        "y": 13.0,
+        "cluster": 3
+      },
+      {
+        "x": 88.0,
+        "y": 86.0,
+        "cluster": 1
+      },
+      {
+        "x": 88.0,
+        "y": 15.0,
+        "cluster": 3
+      },
+      {
+        "x": 88.0,
+        "y": 69.0,
+        "cluster": 1
+      },
+      {
+        "x": 93.0,
+        "y": 14.0,
+        "cluster": 3
+      },
+      {
+        "x": 93.0,
+        "y": 90.0,
+        "cluster": 1
+      },
+      {
+        "x": 97.0,
+        "y": 32.0,
+        "cluster": 3
+      },
+      {
+        "x": 97.0,
+        "y": 86.0,
+        "cluster": 1
+      },
+      {
+        "x": 98.0,
+        "y": 15.0,
+        "cluster": 3
+      },
+      {
+        "x": 98.0,
+        "y": 88.0,
+        "cluster": 1
+      },
+      {
+        "x": 99.0,
+        "y": 39.0,
+        "cluster": 3
+      },
+      {
+        "x": 99.0,
+        "y": 97.0,
+        "cluster": 1
+      },
+      {
+        "x": 101.0,
+        "y": 24.0,
+        "cluster": 3
+      },
+      {
+        "x": 101.0,
+        "y": 68.0,
+        "cluster": 1
+      },
+      {
+        "x": 103.0,
+        "y": 17.0,
+        "cluster": 3
+      },
+      {
+        "x": 103.0,
+        "y": 85.0,
+        "cluster": 1
+      },
+      {
+        "x": 103.0,
+        "y": 23.0,
+        "cluster": 3
+      },
+      {
+        "x": 103.0,
+        "y": 69.0,
+        "cluster": 1
+      },
+      {
+        "x": 113.0,
+        "y": 8.0,
+        "cluster": 3
+      },
+      {
+        "x": 113.0,
+        "y": 91.0,
+        "cluster": 1
+      },
+      {
+        "x": 120.0,
+        "y": 16.0,
+        "cluster": 3
+      },
+      {
+        "x": 120.0,
+        "y": 79.0,
+        "cluster": 1
+      },
+      {
+        "x": 126.0,
+        "y": 28.0,
+        "cluster": 3
+      },
+      {
+        "x": 126.0,
+        "y": 74.0,
+        "cluster": 1
+      },
+      {
+        "x": 137.0,
+        "y": 18.0,
+        "cluster": 3
+      },
+      {
+        "x": 137.0,
+        "y": 83.0,
+        "cluster": 1
+      }
+    ],
+    "centroids": [
+      {
+        "x": 55.2962962962963,
+        "y": 49.51851851851852,
+        "cluster": 0
+      },
+      {
+        "x": 86.53846153846153,
+        "y": 82.12820512820514,
+        "cluster": 1
+      },
+      {
+        "x": 25.727272727272727,
+        "y": 79.36363636363636,
+        "cluster": 2
+      },
+      {
+        "x": 88.2,
+        "y": 17.114285714285707,
+        "cluster": 3
+      },
+      {
+        "x": 26.304347826086953,
+        "y": 20.913043478260867,
+        "cluster": 4
+      }
+    ]
+  },
+  "assignments": [
+    {
+      "CustomerID": 1,
+      "Gender": "Male",
+      "Age": 19,
+      "Annual Income (k$)": 15,
+      "Spending Score (1-100)": 39,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 2,
+      "Gender": "Male",
+      "Age": 21,
+      "Annual Income (k$)": 15,
+      "Spending Score (1-100)": 81,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 3,
+      "Gender": "Female",
+      "Age": 20,
+      "Annual Income (k$)": 16,
+      "Spending Score (1-100)": 6,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 4,
+      "Gender": "Female",
+      "Age": 23,
+      "Annual Income (k$)": 16,
+      "Spending Score (1-100)": 77,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 5,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 17,
+      "Spending Score (1-100)": 40,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 6,
+      "Gender": "Female",
+      "Age": 22,
+      "Annual Income (k$)": 17,
+      "Spending Score (1-100)": 76,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 7,
+      "Gender": "Female",
+      "Age": 35,
+      "Annual Income (k$)": 18,
+      "Spending Score (1-100)": 6,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 8,
+      "Gender": "Female",
+      "Age": 23,
+      "Annual Income (k$)": 18,
+      "Spending Score (1-100)": 94,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 9,
+      "Gender": "Male",
+      "Age": 64,
+      "Annual Income (k$)": 19,
+      "Spending Score (1-100)": 3,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 10,
+      "Gender": "Female",
+      "Age": 30,
+      "Annual Income (k$)": 19,
+      "Spending Score (1-100)": 72,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 11,
+      "Gender": "Male",
+      "Age": 67,
+      "Annual Income (k$)": 19,
+      "Spending Score (1-100)": 14,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 12,
+      "Gender": "Female",
+      "Age": 35,
+      "Annual Income (k$)": 19,
+      "Spending Score (1-100)": 99,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 13,
+      "Gender": "Female",
+      "Age": 58,
+      "Annual Income (k$)": 20,
+      "Spending Score (1-100)": 15,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 14,
+      "Gender": "Female",
+      "Age": 24,
+      "Annual Income (k$)": 20,
+      "Spending Score (1-100)": 77,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 15,
+      "Gender": "Male",
+      "Age": 37,
+      "Annual Income (k$)": 20,
+      "Spending Score (1-100)": 13,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 16,
+      "Gender": "Male",
+      "Age": 22,
+      "Annual Income (k$)": 20,
+      "Spending Score (1-100)": 79,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 17,
+      "Gender": "Female",
+      "Age": 35,
+      "Annual Income (k$)": 21,
+      "Spending Score (1-100)": 35,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 18,
+      "Gender": "Male",
+      "Age": 20,
+      "Annual Income (k$)": 21,
+      "Spending Score (1-100)": 66,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 19,
+      "Gender": "Male",
+      "Age": 52,
+      "Annual Income (k$)": 23,
+      "Spending Score (1-100)": 29,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 20,
+      "Gender": "Female",
+      "Age": 35,
+      "Annual Income (k$)": 23,
+      "Spending Score (1-100)": 98,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 21,
+      "Gender": "Male",
+      "Age": 35,
+      "Annual Income (k$)": 24,
+      "Spending Score (1-100)": 35,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 22,
+      "Gender": "Male",
+      "Age": 25,
+      "Annual Income (k$)": 24,
+      "Spending Score (1-100)": 73,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 23,
+      "Gender": "Female",
+      "Age": 46,
+      "Annual Income (k$)": 25,
+      "Spending Score (1-100)": 5,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 24,
+      "Gender": "Male",
+      "Age": 31,
+      "Annual Income (k$)": 25,
+      "Spending Score (1-100)": 73,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 25,
+      "Gender": "Female",
+      "Age": 54,
+      "Annual Income (k$)": 28,
+      "Spending Score (1-100)": 14,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 26,
+      "Gender": "Male",
+      "Age": 29,
+      "Annual Income (k$)": 28,
+      "Spending Score (1-100)": 82,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 27,
+      "Gender": "Female",
+      "Age": 45,
+      "Annual Income (k$)": 28,
+      "Spending Score (1-100)": 32,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 28,
+      "Gender": "Male",
+      "Age": 35,
+      "Annual Income (k$)": 28,
+      "Spending Score (1-100)": 61,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 29,
+      "Gender": "Female",
+      "Age": 40,
+      "Annual Income (k$)": 29,
+      "Spending Score (1-100)": 31,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 30,
+      "Gender": "Female",
+      "Age": 23,
+      "Annual Income (k$)": 29,
+      "Spending Score (1-100)": 87,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 31,
+      "Gender": "Male",
+      "Age": 60,
+      "Annual Income (k$)": 30,
+      "Spending Score (1-100)": 4,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 32,
+      "Gender": "Female",
+      "Age": 21,
+      "Annual Income (k$)": 30,
+      "Spending Score (1-100)": 73,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 33,
+      "Gender": "Male",
+      "Age": 53,
+      "Annual Income (k$)": 33,
+      "Spending Score (1-100)": 4,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 34,
+      "Gender": "Male",
+      "Age": 18,
+      "Annual Income (k$)": 33,
+      "Spending Score (1-100)": 92,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 35,
+      "Gender": "Female",
+      "Age": 49,
+      "Annual Income (k$)": 33,
+      "Spending Score (1-100)": 14,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 36,
+      "Gender": "Female",
+      "Age": 21,
+      "Annual Income (k$)": 33,
+      "Spending Score (1-100)": 81,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 37,
+      "Gender": "Female",
+      "Age": 42,
+      "Annual Income (k$)": 34,
+      "Spending Score (1-100)": 17,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 38,
+      "Gender": "Female",
+      "Age": 30,
+      "Annual Income (k$)": 34,
+      "Spending Score (1-100)": 73,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 39,
+      "Gender": "Female",
+      "Age": 36,
+      "Annual Income (k$)": 37,
+      "Spending Score (1-100)": 26,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 40,
+      "Gender": "Female",
+      "Age": 20,
+      "Annual Income (k$)": 37,
+      "Spending Score (1-100)": 75,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 41,
+      "Gender": "Female",
+      "Age": 65,
+      "Annual Income (k$)": 38,
+      "Spending Score (1-100)": 35,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 42,
+      "Gender": "Male",
+      "Age": 24,
+      "Annual Income (k$)": 38,
+      "Spending Score (1-100)": 92,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 43,
+      "Gender": "Male",
+      "Age": 48,
+      "Annual Income (k$)": 39,
+      "Spending Score (1-100)": 36,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 44,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 39,
+      "Spending Score (1-100)": 61,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 45,
+      "Gender": "Female",
+      "Age": 49,
+      "Annual Income (k$)": 39,
+      "Spending Score (1-100)": 28,
+      "Cluster": 4
+    },
+    {
+      "CustomerID": 46,
+      "Gender": "Female",
+      "Age": 24,
+      "Annual Income (k$)": 39,
+      "Spending Score (1-100)": 65,
+      "Cluster": 2
+    },
+    {
+      "CustomerID": 47,
+      "Gender": "Female",
+      "Age": 50,
+      "Annual Income (k$)": 40,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 48,
+      "Gender": "Female",
+      "Age": 27,
+      "Annual Income (k$)": 40,
+      "Spending Score (1-100)": 47,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 49,
+      "Gender": "Female",
+      "Age": 29,
+      "Annual Income (k$)": 40,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 50,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 40,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 51,
+      "Gender": "Female",
+      "Age": 49,
+      "Annual Income (k$)": 42,
+      "Spending Score (1-100)": 52,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 52,
+      "Gender": "Male",
+      "Age": 33,
+      "Annual Income (k$)": 42,
+      "Spending Score (1-100)": 60,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 53,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 43,
+      "Spending Score (1-100)": 54,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 54,
+      "Gender": "Male",
+      "Age": 59,
+      "Annual Income (k$)": 43,
+      "Spending Score (1-100)": 60,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 55,
+      "Gender": "Female",
+      "Age": 50,
+      "Annual Income (k$)": 43,
+      "Spending Score (1-100)": 45,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 56,
+      "Gender": "Male",
+      "Age": 47,
+      "Annual Income (k$)": 43,
+      "Spending Score (1-100)": 41,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 57,
+      "Gender": "Female",
+      "Age": 51,
+      "Annual Income (k$)": 44,
+      "Spending Score (1-100)": 50,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 58,
+      "Gender": "Male",
+      "Age": 69,
+      "Annual Income (k$)": 44,
+      "Spending Score (1-100)": 46,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 59,
+      "Gender": "Female",
+      "Age": 27,
+      "Annual Income (k$)": 46,
+      "Spending Score (1-100)": 51,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 60,
+      "Gender": "Male",
+      "Age": 53,
+      "Annual Income (k$)": 46,
+      "Spending Score (1-100)": 46,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 61,
+      "Gender": "Male",
+      "Age": 70,
+      "Annual Income (k$)": 46,
+      "Spending Score (1-100)": 56,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 62,
+      "Gender": "Male",
+      "Age": 19,
+      "Annual Income (k$)": 46,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 63,
+      "Gender": "Female",
+      "Age": 67,
+      "Annual Income (k$)": 47,
+      "Spending Score (1-100)": 52,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 64,
+      "Gender": "Female",
+      "Age": 54,
+      "Annual Income (k$)": 47,
+      "Spending Score (1-100)": 59,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 65,
+      "Gender": "Male",
+      "Age": 63,
+      "Annual Income (k$)": 48,
+      "Spending Score (1-100)": 51,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 66,
+      "Gender": "Male",
+      "Age": 18,
+      "Annual Income (k$)": 48,
+      "Spending Score (1-100)": 59,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 67,
+      "Gender": "Female",
+      "Age": 43,
+      "Annual Income (k$)": 48,
+      "Spending Score (1-100)": 50,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 68,
+      "Gender": "Female",
+      "Age": 68,
+      "Annual Income (k$)": 48,
+      "Spending Score (1-100)": 48,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 69,
+      "Gender": "Male",
+      "Age": 19,
+      "Annual Income (k$)": 48,
+      "Spending Score (1-100)": 59,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 70,
+      "Gender": "Female",
+      "Age": 32,
+      "Annual Income (k$)": 48,
+      "Spending Score (1-100)": 47,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 71,
+      "Gender": "Male",
+      "Age": 70,
+      "Annual Income (k$)": 49,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 72,
+      "Gender": "Female",
+      "Age": 47,
+      "Annual Income (k$)": 49,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 73,
+      "Gender": "Female",
+      "Age": 60,
+      "Annual Income (k$)": 50,
+      "Spending Score (1-100)": 49,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 74,
+      "Gender": "Female",
+      "Age": 60,
+      "Annual Income (k$)": 50,
+      "Spending Score (1-100)": 56,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 75,
+      "Gender": "Male",
+      "Age": 59,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 47,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 76,
+      "Gender": "Male",
+      "Age": 26,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 54,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 77,
+      "Gender": "Female",
+      "Age": 45,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 53,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 78,
+      "Gender": "Male",
+      "Age": 40,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 48,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 79,
+      "Gender": "Female",
+      "Age": 23,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 52,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 80,
+      "Gender": "Female",
+      "Age": 49,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 81,
+      "Gender": "Male",
+      "Age": 57,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 51,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 82,
+      "Gender": "Male",
+      "Age": 38,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 83,
+      "Gender": "Male",
+      "Age": 67,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 41,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 84,
+      "Gender": "Female",
+      "Age": 46,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 44,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 85,
+      "Gender": "Female",
+      "Age": 21,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 57,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 86,
+      "Gender": "Male",
+      "Age": 48,
+      "Annual Income (k$)": 54,
+      "Spending Score (1-100)": 46,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 87,
+      "Gender": "Female",
+      "Age": 55,
+      "Annual Income (k$)": 57,
+      "Spending Score (1-100)": 58,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 88,
+      "Gender": "Female",
+      "Age": 22,
+      "Annual Income (k$)": 57,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 89,
+      "Gender": "Female",
+      "Age": 34,
+      "Annual Income (k$)": 58,
+      "Spending Score (1-100)": 60,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 90,
+      "Gender": "Female",
+      "Age": 50,
+      "Annual Income (k$)": 58,
+      "Spending Score (1-100)": 46,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 91,
+      "Gender": "Female",
+      "Age": 68,
+      "Annual Income (k$)": 59,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 92,
+      "Gender": "Male",
+      "Age": 18,
+      "Annual Income (k$)": 59,
+      "Spending Score (1-100)": 41,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 93,
+      "Gender": "Male",
+      "Age": 48,
+      "Annual Income (k$)": 60,
+      "Spending Score (1-100)": 49,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 94,
+      "Gender": "Female",
+      "Age": 40,
+      "Annual Income (k$)": 60,
+      "Spending Score (1-100)": 40,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 95,
+      "Gender": "Female",
+      "Age": 32,
+      "Annual Income (k$)": 60,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 96,
+      "Gender": "Male",
+      "Age": 24,
+      "Annual Income (k$)": 60,
+      "Spending Score (1-100)": 52,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 97,
+      "Gender": "Female",
+      "Age": 47,
+      "Annual Income (k$)": 60,
+      "Spending Score (1-100)": 47,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 98,
+      "Gender": "Female",
+      "Age": 27,
+      "Annual Income (k$)": 60,
+      "Spending Score (1-100)": 50,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 99,
+      "Gender": "Male",
+      "Age": 48,
+      "Annual Income (k$)": 61,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 100,
+      "Gender": "Male",
+      "Age": 20,
+      "Annual Income (k$)": 61,
+      "Spending Score (1-100)": 49,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 101,
+      "Gender": "Female",
+      "Age": 23,
+      "Annual Income (k$)": 62,
+      "Spending Score (1-100)": 41,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 102,
+      "Gender": "Female",
+      "Age": 49,
+      "Annual Income (k$)": 62,
+      "Spending Score (1-100)": 48,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 103,
+      "Gender": "Male",
+      "Age": 67,
+      "Annual Income (k$)": 62,
+      "Spending Score (1-100)": 59,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 104,
+      "Gender": "Male",
+      "Age": 26,
+      "Annual Income (k$)": 62,
+      "Spending Score (1-100)": 55,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 105,
+      "Gender": "Male",
+      "Age": 49,
+      "Annual Income (k$)": 62,
+      "Spending Score (1-100)": 56,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 106,
+      "Gender": "Female",
+      "Age": 21,
+      "Annual Income (k$)": 62,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 107,
+      "Gender": "Female",
+      "Age": 66,
+      "Annual Income (k$)": 63,
+      "Spending Score (1-100)": 50,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 108,
+      "Gender": "Male",
+      "Age": 54,
+      "Annual Income (k$)": 63,
+      "Spending Score (1-100)": 46,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 109,
+      "Gender": "Male",
+      "Age": 68,
+      "Annual Income (k$)": 63,
+      "Spending Score (1-100)": 43,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 110,
+      "Gender": "Male",
+      "Age": 66,
+      "Annual Income (k$)": 63,
+      "Spending Score (1-100)": 48,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 111,
+      "Gender": "Male",
+      "Age": 65,
+      "Annual Income (k$)": 63,
+      "Spending Score (1-100)": 52,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 112,
+      "Gender": "Female",
+      "Age": 19,
+      "Annual Income (k$)": 63,
+      "Spending Score (1-100)": 54,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 113,
+      "Gender": "Female",
+      "Age": 38,
+      "Annual Income (k$)": 64,
+      "Spending Score (1-100)": 42,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 114,
+      "Gender": "Male",
+      "Age": 19,
+      "Annual Income (k$)": 64,
+      "Spending Score (1-100)": 46,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 115,
+      "Gender": "Female",
+      "Age": 18,
+      "Annual Income (k$)": 65,
+      "Spending Score (1-100)": 48,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 116,
+      "Gender": "Female",
+      "Age": 19,
+      "Annual Income (k$)": 65,
+      "Spending Score (1-100)": 50,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 117,
+      "Gender": "Female",
+      "Age": 63,
+      "Annual Income (k$)": 65,
+      "Spending Score (1-100)": 43,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 118,
+      "Gender": "Female",
+      "Age": 49,
+      "Annual Income (k$)": 65,
+      "Spending Score (1-100)": 59,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 119,
+      "Gender": "Female",
+      "Age": 51,
+      "Annual Income (k$)": 67,
+      "Spending Score (1-100)": 43,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 120,
+      "Gender": "Female",
+      "Age": 50,
+      "Annual Income (k$)": 67,
+      "Spending Score (1-100)": 57,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 121,
+      "Gender": "Male",
+      "Age": 27,
+      "Annual Income (k$)": 67,
+      "Spending Score (1-100)": 56,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 122,
+      "Gender": "Female",
+      "Age": 38,
+      "Annual Income (k$)": 67,
+      "Spending Score (1-100)": 40,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 123,
+      "Gender": "Female",
+      "Age": 40,
+      "Annual Income (k$)": 69,
+      "Spending Score (1-100)": 58,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 124,
+      "Gender": "Male",
+      "Age": 39,
+      "Annual Income (k$)": 69,
+      "Spending Score (1-100)": 91,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 125,
+      "Gender": "Female",
+      "Age": 23,
+      "Annual Income (k$)": 70,
+      "Spending Score (1-100)": 29,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 126,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 70,
+      "Spending Score (1-100)": 77,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 127,
+      "Gender": "Male",
+      "Age": 43,
+      "Annual Income (k$)": 71,
+      "Spending Score (1-100)": 35,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 128,
+      "Gender": "Male",
+      "Age": 40,
+      "Annual Income (k$)": 71,
+      "Spending Score (1-100)": 95,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 129,
+      "Gender": "Male",
+      "Age": 59,
+      "Annual Income (k$)": 71,
+      "Spending Score (1-100)": 11,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 130,
+      "Gender": "Male",
+      "Age": 38,
+      "Annual Income (k$)": 71,
+      "Spending Score (1-100)": 75,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 131,
+      "Gender": "Male",
+      "Age": 47,
+      "Annual Income (k$)": 71,
+      "Spending Score (1-100)": 9,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 132,
+      "Gender": "Male",
+      "Age": 39,
+      "Annual Income (k$)": 71,
+      "Spending Score (1-100)": 75,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 133,
+      "Gender": "Female",
+      "Age": 25,
+      "Annual Income (k$)": 72,
+      "Spending Score (1-100)": 34,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 134,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 72,
+      "Spending Score (1-100)": 71,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 135,
+      "Gender": "Male",
+      "Age": 20,
+      "Annual Income (k$)": 73,
+      "Spending Score (1-100)": 5,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 136,
+      "Gender": "Female",
+      "Age": 29,
+      "Annual Income (k$)": 73,
+      "Spending Score (1-100)": 88,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 137,
+      "Gender": "Female",
+      "Age": 44,
+      "Annual Income (k$)": 73,
+      "Spending Score (1-100)": 7,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 138,
+      "Gender": "Male",
+      "Age": 32,
+      "Annual Income (k$)": 73,
+      "Spending Score (1-100)": 73,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 139,
+      "Gender": "Male",
+      "Age": 19,
+      "Annual Income (k$)": 74,
+      "Spending Score (1-100)": 10,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 140,
+      "Gender": "Female",
+      "Age": 35,
+      "Annual Income (k$)": 74,
+      "Spending Score (1-100)": 72,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 141,
+      "Gender": "Female",
+      "Age": 57,
+      "Annual Income (k$)": 75,
+      "Spending Score (1-100)": 5,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 142,
+      "Gender": "Male",
+      "Age": 32,
+      "Annual Income (k$)": 75,
+      "Spending Score (1-100)": 93,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 143,
+      "Gender": "Female",
+      "Age": 28,
+      "Annual Income (k$)": 76,
+      "Spending Score (1-100)": 40,
+      "Cluster": 0
+    },
+    {
+      "CustomerID": 144,
+      "Gender": "Female",
+      "Age": 32,
+      "Annual Income (k$)": 76,
+      "Spending Score (1-100)": 87,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 145,
+      "Gender": "Male",
+      "Age": 25,
+      "Annual Income (k$)": 77,
+      "Spending Score (1-100)": 12,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 146,
+      "Gender": "Male",
+      "Age": 28,
+      "Annual Income (k$)": 77,
+      "Spending Score (1-100)": 97,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 147,
+      "Gender": "Male",
+      "Age": 48,
+      "Annual Income (k$)": 77,
+      "Spending Score (1-100)": 36,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 148,
+      "Gender": "Female",
+      "Age": 32,
+      "Annual Income (k$)": 77,
+      "Spending Score (1-100)": 74,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 149,
+      "Gender": "Female",
+      "Age": 34,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 22,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 150,
+      "Gender": "Male",
+      "Age": 34,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 90,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 151,
+      "Gender": "Male",
+      "Age": 43,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 17,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 152,
+      "Gender": "Male",
+      "Age": 39,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 88,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 153,
+      "Gender": "Female",
+      "Age": 44,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 20,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 154,
+      "Gender": "Female",
+      "Age": 38,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 76,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 155,
+      "Gender": "Female",
+      "Age": 47,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 16,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 156,
+      "Gender": "Female",
+      "Age": 27,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 89,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 157,
+      "Gender": "Male",
+      "Age": 37,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 1,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 158,
+      "Gender": "Female",
+      "Age": 30,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 78,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 159,
+      "Gender": "Male",
+      "Age": 34,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 1,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 160,
+      "Gender": "Female",
+      "Age": 30,
+      "Annual Income (k$)": 78,
+      "Spending Score (1-100)": 73,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 161,
+      "Gender": "Female",
+      "Age": 56,
+      "Annual Income (k$)": 79,
+      "Spending Score (1-100)": 35,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 162,
+      "Gender": "Female",
+      "Age": 29,
+      "Annual Income (k$)": 79,
+      "Spending Score (1-100)": 83,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 163,
+      "Gender": "Male",
+      "Age": 19,
+      "Annual Income (k$)": 81,
+      "Spending Score (1-100)": 5,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 164,
+      "Gender": "Female",
+      "Age": 31,
+      "Annual Income (k$)": 81,
+      "Spending Score (1-100)": 93,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 165,
+      "Gender": "Male",
+      "Age": 50,
+      "Annual Income (k$)": 85,
+      "Spending Score (1-100)": 26,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 166,
+      "Gender": "Female",
+      "Age": 36,
+      "Annual Income (k$)": 85,
+      "Spending Score (1-100)": 75,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 167,
+      "Gender": "Male",
+      "Age": 42,
+      "Annual Income (k$)": 86,
+      "Spending Score (1-100)": 20,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 168,
+      "Gender": "Female",
+      "Age": 33,
+      "Annual Income (k$)": 86,
+      "Spending Score (1-100)": 95,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 169,
+      "Gender": "Female",
+      "Age": 36,
+      "Annual Income (k$)": 87,
+      "Spending Score (1-100)": 27,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 170,
+      "Gender": "Male",
+      "Age": 32,
+      "Annual Income (k$)": 87,
+      "Spending Score (1-100)": 63,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 171,
+      "Gender": "Male",
+      "Age": 40,
+      "Annual Income (k$)": 87,
+      "Spending Score (1-100)": 13,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 172,
+      "Gender": "Male",
+      "Age": 28,
+      "Annual Income (k$)": 87,
+      "Spending Score (1-100)": 75,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 173,
+      "Gender": "Male",
+      "Age": 36,
+      "Annual Income (k$)": 87,
+      "Spending Score (1-100)": 10,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 174,
+      "Gender": "Male",
+      "Age": 36,
+      "Annual Income (k$)": 87,
+      "Spending Score (1-100)": 92,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 175,
+      "Gender": "Female",
+      "Age": 52,
+      "Annual Income (k$)": 88,
+      "Spending Score (1-100)": 13,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 176,
+      "Gender": "Female",
+      "Age": 30,
+      "Annual Income (k$)": 88,
+      "Spending Score (1-100)": 86,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 177,
+      "Gender": "Male",
+      "Age": 58,
+      "Annual Income (k$)": 88,
+      "Spending Score (1-100)": 15,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 178,
+      "Gender": "Male",
+      "Age": 27,
+      "Annual Income (k$)": 88,
+      "Spending Score (1-100)": 69,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 179,
+      "Gender": "Male",
+      "Age": 59,
+      "Annual Income (k$)": 93,
+      "Spending Score (1-100)": 14,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 180,
+      "Gender": "Male",
+      "Age": 35,
+      "Annual Income (k$)": 93,
+      "Spending Score (1-100)": 90,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 181,
+      "Gender": "Female",
+      "Age": 37,
+      "Annual Income (k$)": 97,
+      "Spending Score (1-100)": 32,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 182,
+      "Gender": "Female",
+      "Age": 32,
+      "Annual Income (k$)": 97,
+      "Spending Score (1-100)": 86,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 183,
+      "Gender": "Male",
+      "Age": 46,
+      "Annual Income (k$)": 98,
+      "Spending Score (1-100)": 15,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 184,
+      "Gender": "Female",
+      "Age": 29,
+      "Annual Income (k$)": 98,
+      "Spending Score (1-100)": 88,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 185,
+      "Gender": "Female",
+      "Age": 41,
+      "Annual Income (k$)": 99,
+      "Spending Score (1-100)": 39,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 186,
+      "Gender": "Male",
+      "Age": 30,
+      "Annual Income (k$)": 99,
+      "Spending Score (1-100)": 97,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 187,
+      "Gender": "Female",
+      "Age": 54,
+      "Annual Income (k$)": 101,
+      "Spending Score (1-100)": 24,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 188,
+      "Gender": "Male",
+      "Age": 28,
+      "Annual Income (k$)": 101,
+      "Spending Score (1-100)": 68,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 189,
+      "Gender": "Female",
+      "Age": 41,
+      "Annual Income (k$)": 103,
+      "Spending Score (1-100)": 17,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 190,
+      "Gender": "Female",
+      "Age": 36,
+      "Annual Income (k$)": 103,
+      "Spending Score (1-100)": 85,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 191,
+      "Gender": "Female",
+      "Age": 34,
+      "Annual Income (k$)": 103,
+      "Spending Score (1-100)": 23,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 192,
+      "Gender": "Female",
+      "Age": 32,
+      "Annual Income (k$)": 103,
+      "Spending Score (1-100)": 69,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 193,
+      "Gender": "Male",
+      "Age": 33,
+      "Annual Income (k$)": 113,
+      "Spending Score (1-100)": 8,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 194,
+      "Gender": "Female",
+      "Age": 38,
+      "Annual Income (k$)": 113,
+      "Spending Score (1-100)": 91,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 195,
+      "Gender": "Female",
+      "Age": 47,
+      "Annual Income (k$)": 120,
+      "Spending Score (1-100)": 16,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 196,
+      "Gender": "Female",
+      "Age": 35,
+      "Annual Income (k$)": 120,
+      "Spending Score (1-100)": 79,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 197,
+      "Gender": "Female",
+      "Age": 45,
+      "Annual Income (k$)": 126,
+      "Spending Score (1-100)": 28,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 198,
+      "Gender": "Male",
+      "Age": 32,
+      "Annual Income (k$)": 126,
+      "Spending Score (1-100)": 74,
+      "Cluster": 1
+    },
+    {
+      "CustomerID": 199,
+      "Gender": "Male",
+      "Age": 32,
+      "Annual Income (k$)": 137,
+      "Spending Score (1-100)": 18,
+      "Cluster": 3
+    },
+    {
+      "CustomerID": 200,
+      "Gender": "Male",
+      "Age": 30,
+      "Annual Income (k$)": 137,
+      "Spending Score (1-100)": 83,
+      "Cluster": 1
+    }
+  ]
+}
